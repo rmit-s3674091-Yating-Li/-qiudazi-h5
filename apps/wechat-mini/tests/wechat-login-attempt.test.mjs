@@ -61,3 +61,40 @@ test("M2 login attempt rejects missing codes and runtime errors", async () => {
     });
   }
 });
+
+
+test("M2 superseded login failure remains stale after a newer attempt", async () => {
+  let rejectOld;
+  let calls = 0;
+  const gate = new WechatLoginAttemptGate({
+    login: () => {
+      calls++;
+      if (calls === 1) {
+        return new Promise((_, reject) => { rejectOld = reject; });
+      }
+      return Promise.resolve({ code: "validCode123" });
+    },
+  });
+  const old = gate.acquire(requestId, nonce);
+  const current = await gate.acquire(requestId, nonce);
+  rejectOld(new Error("old platform failure"));
+  assert.equal(current.status, "CODE_READY_FOR_TRUSTED_SERVER");
+  assert.deepEqual(await old, {
+    status: "LOGIN_BLOCKED",
+    reason: "STALE_ATTEMPT",
+  });
+});
+
+test("M2 cancelled login failure cannot report a current platform failure", async () => {
+  let rejectLogin;
+  const gate = new WechatLoginAttemptGate({
+    login: () => new Promise((_, reject) => { rejectLogin = reject; }),
+  });
+  const pending = gate.acquire(requestId, nonce);
+  gate.invalidate();
+  rejectLogin(new Error("cancelled platform request"));
+  assert.deepEqual(await pending, {
+    status: "LOGIN_BLOCKED",
+    reason: "STALE_ATTEMPT",
+  });
+});

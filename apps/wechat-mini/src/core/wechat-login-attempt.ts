@@ -48,7 +48,10 @@ export class WechatLoginAttemptGate {
     try {
       result = await this.port.login();
     } catch {
-      return { status: "LOGIN_BLOCKED", reason: "WX_LOGIN_FAILED" };
+      return {
+        status: "LOGIN_BLOCKED",
+        reason: generation !== this.generation ? "STALE_ATTEMPT" : "WX_LOGIN_FAILED",
+      };
     }
 
     if (generation !== this.generation) {
