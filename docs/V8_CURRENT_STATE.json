@@ -73,7 +73,7 @@
     "No automation may merge main, deploy Production, or move release-candidate without explicit authorization."
   ],
   "reviewed_at": "2026-11-26",
-  "review_base_sha": "bf1ffe966cabff67c27e45f789fb7012fd1db5eb",
+  "review_base_sha": "74c2eafd70444505d8b261a3955f036eb81e0aa0",
   "topic_owners_v8": {
     "scope": "docs/V8_CONFIRMED_SCOPE.md",
     "cross_platform_technology": "docs/research/miniprogram/miniprogram-implementation-prd.md",
@@ -94,11 +94,11 @@
       "release": "NOT_AUTHORIZED"
     },
     "map": {
-      "code": "V5_2_0653_20261029_SHORT_CORE_FIXES_AND_20261104_DEFAULT_CI_STATUS200_TESTS_APPLIED_BAIDU_PROXY_RETAINED",
-      "live_service": "FAILED_BUSINESS_STATUS_200_8_OF_8",
+      "code": "LEAFLET_OSM_NOMINATIM_20261126_CITY_QUALIFIED_SEARCH_AND_OSM_REVERSE",
+      "live_service": "OSM_BROWSER_PROVIDER_ACTIVE_BAIDU_HISTORY_SUPERSEDED",
       "matrix_30_plus_9": "NOT_TESTED",
       "selection_fill_real_device": "NOT_VERIFIED",
-      "pending_candidate": "NO_UNAPPLIED_DETERMINISTIC_PATCH_IN_RECONCILED_LIBRARY_SET; CROSS_MAP_EXTERNAL_URL_AND_CITY_BOOTSTRAP_REQUIRE_SEPARATE_RUNTIME_OR_CONFIG_EVIDENCE",
+      "pending_candidate": "NO_UNAPPLIED_DETERMINISTIC_PATCH_IN_RECONCILED_LIBRARY_SET; OSM_DRAG_REVERSE_AND_DEVICE_EVIDENCE_TRACKED_SEPARATELY",
       "wechat_native_picker": "WX_CHOOSELOCATION_NOT_REAL_DEVICE_VERIFIED",
       "evidence_owner": "docs/V8_P3_STATUS_20261025.md"
     }

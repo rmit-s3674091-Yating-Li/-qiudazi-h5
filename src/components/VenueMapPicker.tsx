@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { browserMapProvider, type VenuePlace } from "../utils/mapProvider";
-import { createConfiguredBaiduMapProvider } from "../utils/baiduMapProvider";
 import { collectVenueSearch } from "../domain/VenueSearchResolution";
 import {
   qualifyVenueSearchTerm,
@@ -108,7 +107,6 @@ function rankPlaces(items: VenuePlace[], term: string) {
       else if (core && address.includes(core)) score += 45;
       score += coverage * 45;
       if (/网球|球场|体育|运动|公园/.test(item.name)) score += 12;
-      if (item.provider === "baidu") score += 8;
       return {
         item,
         index,
@@ -281,8 +279,6 @@ export function VenueMapPicker({
   async function searchPlaces(termInput = query) {
     const term = termInput.trim();
     if (term.length < 2) return;
-    // Provider follows query script, not the language of UI labels.
-    const useBaiduSearch = false; // H5 search must not require a Baidu AK.
     const seq = ++searchSeq.current;
     setError("");
     setResults([]);
@@ -294,38 +290,16 @@ export function VenueMapPicker({
       // Without verified bounds, results are unbounded and require user verification.
       // Direct POI search must not wait for a city-boundary lookup.
       // City membership is unverified until the user checks the suggestion.
-      const cityBoundsUnavailable = !useBaiduSearch && !!initialCity?.trim();
+      const cityBoundsUnavailable = !!initialCity?.trim();
       if (seq !== searchSeq.current) return;
-      let partialUpstream = false;
-      const baidu = !useBaiduSearch
-          ? null
-          : createConfiguredBaiduMapProvider(
-              {
-                beijing: "北京",
-                shanghai: "上海",
-                chengdu: "成都",
-                guangzhou: "广州",
-                shenzhen: "深圳",
-                chongqing: "重庆",
-              }[(initialCity || "").normalize("NFKC").trim().toLowerCase()] ||
-                (initialCity || "").trim() ||
-                "全国",
-              () => {
-                partialUpstream = true;
-              },
-            ),
-        variants = [
-          useBaiduSearch ? term : qualifyVenueSearchTerm(term, initialCity),
-        ];
+      const variants = [qualifyVenueSearchTerm(term, initialCity)];
       const { groups, hadFailure, cancelled } =
         await collectVenueSearch<VenuePlace>(
           variants,
           (variant) =>
-            !useBaiduSearch
-              ? browserMapProvider.searchPlaces(variant, {
-                  language: /[㐀-鿿]/u.test(term) ? "zh-CN" : "en",
-                })
-              : baidu!.searchPlaces(variant),
+            browserMapProvider.searchPlaces(variant, {
+              language: /[㐀-鿿]/u.test(term) ? "zh-CN" : "en",
+            }),
           () => seq === searchSeq.current,
           (groups) =>
             rankPlaces(mergePlaces(groups), term).some(
@@ -337,7 +311,7 @@ export function VenueMapPicker({
       setResults(found);
       // City-boundary lookup is an optional accuracy aid, not a POI provider.
       // Its failure must not turn a successful empty search into an outage.
-      const incomplete = hadFailure || partialUpstream;
+      const incomplete = hadFailure;
       setSearchCompleted(!incomplete || found.length > 0);
       if (incomplete) {
         setError(
@@ -389,7 +363,7 @@ export function VenueMapPicker({
       void (async () => {
         let found: VenuePlace | null = null;
         try {
-          // OSM reverse lookup is keyless; never block on an invalid Baidu AK.
+          // OSM reverse lookup is keyless; never block on a retired provider credential.
           found = await browserMapProvider.reverseGeocode(
             { latitude: next.lat, longitude: next.lng },
             language,

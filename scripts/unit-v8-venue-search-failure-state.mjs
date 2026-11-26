@@ -126,10 +126,7 @@ try {
     /\[place,setPlace\]=useState<PickedPlace\|null>\(initialLatitude!=null&&initialLongitude!=null&&initialPlaceId&&initialProvider&&initialProvider!=="manual_pin"&&initialVenueName\?\.trim\(\)\?/,
   );
   assert.match(sourceContractText(ui), /collectVenueSearch<VenuePlace>\(/);
-  assert.match(
-    sourceContractText(ui),
-    /constincomplete=hadFailure\|\|partialUpstream/,
-  );
+  assert.match(sourceContractText(ui), /constincomplete=hadFailure/);
   assert.match(sourceContractText(ui), /if\(incomplete\)/);
   assert.match(
     sourceContractText(ui),

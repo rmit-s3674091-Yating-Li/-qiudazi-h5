@@ -81,7 +81,7 @@
 - 中文 POI 搜索支持简称、部分词和完整名称，必须实际验证如“奥森”“国家网球”“网球中心”“绿心”；
 - 返回多个相关候选，不默认替用户选第一条；
 - 已选赛事城市时必须严格城市约束，不得静默混入外地 POI；
-- 百度 Place / Suggestion / Region / Reverse 等上游业务错误不能吞成“0 个结果”；
+- 当前 H5 地点搜索、逆向地址解析和地图渲染统一走 Leaflet + OpenStreetMap/Nominatim；历史百度上游错误证据保留在 P3 文档，不再作为当前 H5 验收门控；
 - 必须区分“确实无结果”和“搜索服务失败”；
 - 无结果/服务失败时允许拖图、当前位置或返回手填场馆继续完成创建；
 - 全球 fallback 若存在必须 bounded/city-filtered，不能污染中文结果；
@@ -103,4 +103,4 @@ V7 canonical / Workboard / PR #24 ledger 继续作为 V7 历史与继承规则�
 
 ## 跨端实施路线同步（2026-10-27）
 
-H5 保留，小程序以 Taro 4 + React/TypeScript 并行建设；既有离线 PoC 授权不新增第六项产品范围，也不等于正式登录/发布授权。跨端技术决定由 [小程序实施 PRD](research/miniprogram/miniprogram-implementation-prd.md) 维护。V8-05 当前保留百度 Web API，腾讯第一替代候选、高德第二；本轮不更换供应商、不重构百度 H5 JS API、不改生产地图。未应用补丁不得因研究已融合而标为代码完成。
+H5 保留，小程序以 Taro 4 + React/TypeScript 并行建设；既有离线 PoC 授权不新增第六项产品范围，也不等于正式登录/发布授权。跨端技术决定由 [小程序实施 PRD](research/miniprogram/miniprogram-implementation-prd.md) 维护。V8-05 的 H5 当前路线为 Leaflet + OpenStreetMap/Nominatim，腾讯/高德仅为未来独立候选，不是当前运行时依赖。百度鉴权失败属于历史路线记录（`SUPERSEDED / NOT_APPLICABLE`），不得写成百度已修复或当前阻断。未应用补丁不得因研究已融合而标为代码完成。

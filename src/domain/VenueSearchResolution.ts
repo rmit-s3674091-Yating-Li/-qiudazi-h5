@@ -17,8 +17,9 @@ export async function collectVenueSearch<T>(
     } catch (error) {
       hadFailure = true;
       const code = error instanceof Error ? error.message : "";
-      // An AK/permission/quota failure is global to this provider request,
-      // not evidence that another spelling of the same place might work.
+      // Provider-wide failures are not evidence that another spelling of the
+      // same place might work. These legacy codes remain for isolated server
+      // proxy compatibility tests; the current H5 path never emits them.
       if (
         [
           "BAIDU_PLACE_PERMISSION_DENIED",

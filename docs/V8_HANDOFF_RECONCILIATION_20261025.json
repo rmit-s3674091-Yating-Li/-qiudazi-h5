@@ -100,12 +100,12 @@
       "type": "verification_evidence",
       "content_sha256": "96a5b1262cb99ac870f5d9fdb04fa68d042076fbf227a08b92433b7bda5dc40b",
       "zip_entries": null,
-      "action": "KEEP_BLOCKED",
-      "reason": "Canonical outstanding live status=0, 30+9, same-SHA Preview, UI fill and provider-policy gates.",
+      "action": "HISTORICAL_SUPERSEDED",
+      "reason": "Baidu live status=0 and provider-policy evidence remain historical; the H5 runtime route was superseded by Leaflet + OSM/Nominatim, so this material is retained as evidence and is not a current acceptance gate.",
       "superseded_by": null,
       "already_in_remote": false,
       "conflict": null,
-      "archive_condition": "do not archive before live verification"
+      "archive_condition": "retain as historical evidence; do not treat as a current H5 blocker"
     },
     {
       "library_file_id": "libfile_4f5a62653c608191981656022e7aabd8",

@@ -319,10 +319,10 @@ try {
       /tile\.openstreetmap\.org/,
       /venue-map-crosshair/,
       /ensureLeaflet/,
-      /variants=\[useBaiduSearch\?term:qualifyVenueSearchTerm\(term,initialCity\)\]/,
+      /variants=\[qualifyVenueSearchTerm\(term,initialCity\)\]/,
       /rankPlaces\(mergePlaces\(groups\),term\)/,
       /collectVenueSearch<VenuePlace>\(/,
-      /createConfiguredBaiduMapProvider/,
+      /browserMapProvider\.searchPlaces\(/,
       /resolveVenueCityBounds/,
       /constseq=\+\+searchSeq\.current/,
       /if\(seq!==searchSeq\.current\)return/,
@@ -330,7 +330,7 @@ try {
       /searchSeq\.current/,
       /setSearchCompleted/,
       /setResults\(found\)/,
-      /constincomplete=hadFailure\|\|partialUpstream/,
+      /constincomplete=hadFailure/,
       /if\(incomplete\)/,
       /noResultsCopy/,
       /venue-picker-results/,
@@ -355,13 +355,18 @@ try {
     "V8 venue picker",
   );
   assert.doesNotMatch(
+    pickerSource,
+    /Baidu|baidu|BAIDU_MAP_AK|\/api\/venue-(?:search|reverse)/,
+    "current H5 picker must remain independent of retired Baidu routes",
+  );
+  assert.doesNotMatch(
     sourceContractText(pickerSource),
     /searchVariants\(/,
     "V8 picker must send one client query and leave expansion to the server",
   );
   assert.match(
     sourceContractText(pickerSource),
-    /constcityBoundsUnavailable=!useBaiduSearch&&!!initialCity\?\.trim\(\)/,
+    /constcityBoundsUnavailable=!!initialCity\?\.trim\(\)/,
     "direct POI results must be identified as city-unverified when a city is selected",
   );
   assert.match(

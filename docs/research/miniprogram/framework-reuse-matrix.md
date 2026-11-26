@@ -86,7 +86,7 @@ Platform Admin 初版继续 H5，减少小程序额外管理 UI 和高权限入�
 2. **网络**：微信小程序合法域名分别覆盖 `request`、`uploadFile`、`downloadFile`、`socket`；检查 TLS、备案/域名资质、中国真机可达性；不把开发工具「不校验合法域名」当上线能力。腾讯云 2026-02-11 官方网络说明明确域名分类与 HTTPS/WSS 限制。
 3. **Supabase**：官方 `supabase-js` 在小程序的 `fetch`、storage、WebSocket、Blob/FormData 能力不能假设可用；先验证自有最小适配器或已审计的兼容库。第三方 `supabase-mp-js` / `supabase-taro` 仅作为候选，不能未经代码、安全、版本维护审查就用于生产。小程序不能持有 service_role 或微信 AppSecret。
 4. **记分安全**：两人并发、离线恢复、重复提交、过期 version、客户端重放，服务端仍负责 JWT/actor、权限和幂等。小程序 `onShow`/网络恢复不得重复提交已成功记分。
-5. **地图**：Taro 官方 Map 组件支持微信小程序及 markers/regionchange，但这只证明可渲染地图，**不等于有中文 POI 搜索服务**；POI 搜索、城市边界、候选列表、失败区分、手填 fallback 必须单独验证。与 H5 当前百度/Leaflet 实现隔离。
+5. **地图**：Taro 官方 Map 组件支持微信小程序及 markers/regionchange，但这只证明可渲染地图，**不等于有中文 POI 搜索服务**；POI 搜索、城市边界、候选列表、失败区分、手填 fallback 必须单独验证。与 H5 当前 Leaflet + OSM/Nominatim 实现隔离；百度仅保留为历史诊断证据。
 6. **媒体与隐私**：微信选择媒体、临时文件、上传、保存到相册、水印、用户授权与失败处理都要真机测试；公开分享不能泄露私有赛事、私人相册或受保护照片。测试应覆盖 iOS/Android、微信新旧基础库、弱网、拒绝授权。
 
 ## 5. 成本与决策门槛（仅新增研究内容）
