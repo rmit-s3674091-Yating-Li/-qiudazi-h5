@@ -7,6 +7,7 @@ export default defineAppConfig({
     "pages/venue-route-poc/index",
     "pages/runtime-probe/index",
     "pages/runtime-probe-target/index",
+    "pages/wechat-login-probe/index",
   ],
   window: {
     navigationBarTitleText: "球搭子 · 离线 PoC",

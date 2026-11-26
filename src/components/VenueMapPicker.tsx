@@ -3,6 +3,7 @@ import { browserMapProvider, type VenuePlace } from "../utils/mapProvider";
 import { createConfiguredBaiduMapProvider } from "../utils/baiduMapProvider";
 import { collectVenueSearch } from "../domain/VenueSearchResolution";
 import {
+  qualifyVenueSearchTerm,
   resolveVenueCityBounds,
   type VenueCityBounds,
 } from "../domain/VenueCitySearch";
@@ -313,16 +314,17 @@ export function VenueMapPicker({
                 partialUpstream = true;
               },
             ),
-        variants = [term];
+        variants = [
+          useBaiduSearch ? term : qualifyVenueSearchTerm(term, initialCity),
+        ];
       const { groups, hadFailure, cancelled } =
         await collectVenueSearch<VenuePlace>(
           variants,
           (variant) =>
             !useBaiduSearch
-              ? browserMapProvider
-                  .searchPlaces(variant, {
-                    language: /[㐀-鿿]/u.test(term) ? "zh-CN" : "en",
-                  })
+              ? browserMapProvider.searchPlaces(variant, {
+                  language: /[㐀-鿿]/u.test(term) ? "zh-CN" : "en",
+                })
               : baidu!.searchPlaces(variant),
           () => seq === searchSeq.current,
           (groups) =>
@@ -454,7 +456,11 @@ export function VenueMapPicker({
               try {
                 // Share the in-flight city lookup with the initial POI search.
                 const bounds = await englishCityBounds();
-                if (!bounds || cancelled || lookupSeq.current !== bootstrapEpoch)
+                if (
+                  !bounds ||
+                  cancelled ||
+                  lookupSeq.current !== bootstrapEpoch
+                )
                   return;
                 const [south, north, west, east] = bounds;
                 latestPosition.current = null;
@@ -699,39 +705,74 @@ export function VenueMapPicker({
             </div>
           )}
           {searchOpen && !searching && (
-            <button type="button" className="secondary full" onClick={() => setSearchOpen(false)}>
+            <button
+              type="button"
+              className="secondary full"
+              onClick={() => setSearchOpen(false)}
+            >
               {en ? "Use manual details / map pin" : "使用手填信息 / 地图选点"}
             </button>
           )}
           <div className="venue-picker-manual-fields">
-            <label htmlFor="venue-picker-manual-name">{en ? "Venue name" : "场馆名称"}</label>
-            <input id="venue-picker-manual-name" value={manualName} onChange={(e) => setManualName(e.target.value)} placeholder={en ? "Enter venue name" : "手动输入场馆名称"} />
-            <label htmlFor="venue-picker-manual-address">{en ? "Address" : "地址"}</label>
-            <input id="venue-picker-manual-address" value={manualAddress} onChange={(e) => {
-              setManualAddress(e.target.value);
-              setAddressNeedsConfirmation(false);
-            }} placeholder={en ? "Enter address" : "手动输入地址"} />
+            <label htmlFor="venue-picker-manual-name">
+              {en ? "Venue name" : "场馆名称"}
+            </label>
+            <input
+              id="venue-picker-manual-name"
+              value={manualName}
+              onChange={(e) => setManualName(e.target.value)}
+              placeholder={en ? "Enter venue name" : "手动输入场馆名称"}
+            />
+            <label htmlFor="venue-picker-manual-address">
+              {en ? "Address" : "地址"}
+            </label>
+            <input
+              id="venue-picker-manual-address"
+              value={manualAddress}
+              onChange={(e) => {
+                setManualAddress(e.target.value);
+                setAddressNeedsConfirmation(false);
+              }}
+              placeholder={en ? "Enter address" : "手动输入地址"}
+            />
           </div>
           {addressNeedsConfirmation && (
             <div className="notice">
-              <p>{en ? "Location changed. Review the saved address before confirming." : "位置已改变，请核对地址后再确认；原地址已保留。"}</p>
-              <button type="button" className="secondary" onClick={() => setAddressNeedsConfirmation(false)}>
+              <p>
+                {en
+                  ? "Location changed. Review the saved address before confirming."
+                  : "位置已改变，请核对地址后再确认；原地址已保留。"}
+              </p>
+              <button
+                type="button"
+                className="secondary"
+                onClick={() => setAddressNeedsConfirmation(false)}
+              >
                 {en ? "Confirm entered address" : "确认当前填写的地址"}
               </button>
-              <button type="button" className="secondary" onClick={() => {
-                setManualAddress("");
-                setAddressNeedsConfirmation(false);
-              }}>
+              <button
+                type="button"
+                className="secondary"
+                onClick={() => {
+                  setManualAddress("");
+                  setAddressNeedsConfirmation(false);
+                }}
+              >
                 {en ? "Use coordinates only" : "仅使用坐标"}
               </button>
             </div>
           )}
           {reverseAddressSuggestion && (
-            <button type="button" className="secondary full" onClick={() => {
-              setManualAddress(reverseAddressSuggestion);
-              setAddressNeedsConfirmation(false);
-            }}>
-              {en ? "Use suggested address: " : "使用建议地址："}{reverseAddressSuggestion}
+            <button
+              type="button"
+              className="secondary full"
+              onClick={() => {
+                setManualAddress(reverseAddressSuggestion);
+                setAddressNeedsConfirmation(false);
+              }}
+            >
+              {en ? "Use suggested address: " : "使用建议地址："}
+              {reverseAddressSuggestion}
             </button>
           )}
           {error && <p className="error-text">{error}</p>}

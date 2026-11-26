@@ -166,6 +166,19 @@ export default function Index() {
         </Button>
       </View>
       <View className="card">
+        <View className="title">M2 登录协调器（离线探针）</View>
+        <View className="note">
+          仅准备一次性 wx.login code；不调用真实 Supabase，不签发或保存会话。
+        </View>
+        <Button
+          onClick={() => {
+            void Taro.navigateTo({ url: "/pages/wechat-login-probe/index" });
+          }}
+        >
+          打开 M2 登录探针
+        </Button>
+      </View>
+      <View className="card">
         <Text>地图仅展示固定模拟位置；未启用定位、POI 搜索、网络请求。</Text>
         <Map
           onError={() => setMapUnavailable(true)}

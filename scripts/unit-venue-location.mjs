@@ -319,7 +319,7 @@ try {
       /tile\.openstreetmap\.org/,
       /venue-map-crosshair/,
       /ensureLeaflet/,
-      /variants=\[term\]/,
+      /variants=\[useBaiduSearch\?term:qualifyVenueSearchTerm\(term,initialCity\)\]/,
       /rankPlaces\(mergePlaces\(groups\),term\)/,
       /collectVenueSearch<VenuePlace>\(/,
       /createConfiguredBaiduMapProvider/,

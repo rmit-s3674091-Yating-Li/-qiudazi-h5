@@ -1,4 +1,4 @@
-> 代码更新：第18–99批共82份来源 Handoff 已完成语义收敛；第50–87批由单次整合包落地，第88–99批按依赖追加。938项离线测试与真实Taro G1通过，涵盖自有数据快照、身份终态锁、导航代次、响应包、补丁完整性及安全诊断；全部仍为 `OFFLINE_MOCK_ONLY`。正式身份保持 `SESSION_BRIDGE_UNPROVEN`，`wx.chooseLocation` 也未完成真实微信环境验收。[代码台账](../../docs/V8_CODE_BATCH_20261027.json)；[G2准备](../../docs/research/miniprogram/g2-test-integration-readiness.md)。下文旧批次状态按历史快照理解。
+> 代码更新：第18–99批共82份来源 Handoff 已完成语义收敛；M2 登录协调器、可信交换门禁、安全随机源、运行时组合和离线探针也已落仓。当前完整 G1 为 973 项离线测试、边界/类型/格式检查和真实 Taro webpack 构建通过；全部仍为 `OFFLINE_MOCK_ONLY`。正式身份保持 `SESSION_BRIDGE_UNPROVEN`，`wx.chooseLocation` 也未完成真实微信环境验收。[代码台账](../../docs/V8_CODE_BATCH_20261027.json)；[G2准备](../../docs/research/miniprogram/g2-test-integration-readiness.md)。
 
 # 球搭子微信小程序 · 零新增外部付费离线 PoC
 

@@ -62,7 +62,6 @@ test("M2 login attempt rejects missing codes and runtime errors", async () => {
   }
 });
 
-
 test("M2 superseded login failure remains stale after a newer attempt", async () => {
   let rejectOld;
   let calls = 0;
@@ -70,7 +69,9 @@ test("M2 superseded login failure remains stale after a newer attempt", async ()
     login: () => {
       calls++;
       if (calls === 1) {
-        return new Promise((_, reject) => { rejectOld = reject; });
+        return new Promise((_, reject) => {
+          rejectOld = reject;
+        });
       }
       return Promise.resolve({ code: "validCode123" });
     },
@@ -88,7 +89,10 @@ test("M2 superseded login failure remains stale after a newer attempt", async ()
 test("M2 cancelled login failure cannot report a current platform failure", async () => {
   let rejectLogin;
   const gate = new WechatLoginAttemptGate({
-    login: () => new Promise((_, reject) => { rejectLogin = reject; }),
+    login: () =>
+      new Promise((_, reject) => {
+        rejectLogin = reject;
+      }),
   });
   const pending = gate.acquire(requestId, nonce);
   gate.invalidate();
