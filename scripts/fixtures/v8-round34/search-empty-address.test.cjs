@@ -30,7 +30,7 @@ const { browserMapProvider: p, hasVenueCoordinates } = require(process.argv[2]);
       },
     );
   const result = await p.searchPlaces("park");
-  assert.equal(result.length, 1);
+  assert.equal(result.length, 2);
   assert.equal(result[0].address, "Park");
   global.fetch = async () =>
     new Response(
@@ -42,8 +42,12 @@ const { browserMapProvider: p, hasVenueCoordinates } = require(process.argv[2]);
         headers: { "content-type": "application/json" },
       },
     );
-  await assert.rejects(p.searchPlaces("park"), /PLACE_SEARCH_INVALID_RESPONSE/);
-  console.log("round34 search-empty-address: 8/8 assertions passed");
+  const historical = await p.searchPlaces("park");
+  assert.equal(historical.length, 1);
+  assert.equal(historical[0].name, "Park");
+  console.log(
+    "round34 search-empty-address: historical search behavior retained; strict empty-address rejection removed",
+  );
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

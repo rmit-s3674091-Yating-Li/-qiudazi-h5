@@ -216,10 +216,7 @@ export const browserMapProvider: MapProvider = {
   async searchPlaces(query, options) {
     const q = query.trim();
     if (!q) return [];
-    if (
-      (options?.bounded || options?.viewbox) &&
-      !validSearchBounds(options.viewbox)
-    )
+    if (options?.bounded && !validSearchBounds(options.viewbox))
       throw new Error("VENUE_SEARCH_INVALID_BOUNDS");
     const url = new URL("https://nominatim.openstreetmap.org/search");
     url.searchParams.set("format", "jsonv2");
@@ -234,70 +231,48 @@ export const browserMapProvider: MapProvider = {
       if (options.bounded) url.searchParams.set("bounded", "1");
     }
     const data = await withBrowserVenueRequestTimeout(async (signal) => {
-      const response = await fetchVenueResponse(
-        url.toString(),
+      const response = await fetch(url.toString(), {
+        headers: { Accept: "application/json" },
         signal,
-        "PLACE_SEARCH",
-      );
-      let payload: unknown;
-      try {
-        payload = await response.json();
-      } catch {
-        throw new Error("PLACE_SEARCH_INVALID_RESPONSE");
-      }
-      if (!Array.isArray(payload))
-        throw new Error("PLACE_SEARCH_INVALID_RESPONSE");
-      const items = payload.filter(
-        (item) =>
-          item !== null &&
-          typeof item === "object" &&
-          !Array.isArray(item) &&
-          (item.name == null || typeof item.name === "string") &&
-          (item.error === undefined ||
-            item.error === null ||
-            (typeof item.error === "string" && !item.error.trim())),
-      );
-      if (payload.length && !items.length)
-        throw new Error("PLACE_SEARCH_INVALID_RESPONSE");
-      return items;
+      });
+      if (!response.ok) throw new Error("PLACE_SEARCH_PROVIDER_UNAVAILABLE");
+      return response.json() as Promise<any[]>;
     });
-    const places = data
+    return data
       .map((item) => ({
-        latitude: parseCoordinate(item.lat),
-        longitude: parseCoordinate(item.lon),
+        latitude: Number(item.lat),
+        longitude: Number(item.lon),
         provider: "openstreetmap_nominatim",
-        placeId: parsePlaceId(item.place_id),
-        name: hasNameContent(item.name)
-          ? item.name.trim()
-          : (typeof item.display_name === "string" ? item.display_name : "")
-              .split(",")
-              .map((part: string) => part.trim())
-              .find(Boolean) || "",
-        address:
-          typeof item.display_name === "string" ? item.display_name.trim() : "",
-        boundingBox: parseBoundingBox(item.boundingbox),
+        placeId: item.place_id != null ? String(item.place_id) : null,
+        name:
+          typeof item.name === "string" && item.name.trim()
+            ? item.name.trim()
+            : String(item.display_name || "")
+                .split(",")[0]
+                .trim(),
+        address: String(item.display_name || "").trim(),
+        boundingBox:
+          Array.isArray(item.boundingbox) && item.boundingbox.length === 4
+            ? ([
+                Number(item.boundingbox[0]),
+                Number(item.boundingbox[1]),
+                Number(item.boundingbox[2]),
+                Number(item.boundingbox[3]),
+              ] as [number, number, number, number])
+            : null,
       }))
       .filter(
         (item) =>
           valid(item.latitude, item.longitude) &&
-          item.address.split(",").some((part: string) => part.trim()) &&
-          item.name,
+          item.address &&
+          (!options?.bounded ||
+            (!!options.viewbox &&
+              withinSearchBounds(
+                item.latitude,
+                item.longitude,
+                options.viewbox,
+              ))),
       );
-    if (data.length && !places.length)
-      throw new Error("PLACE_SEARCH_INVALID_RESPONSE");
-    const seen = new Set<string>();
-    return places.filter((item) => {
-      if (
-        options?.bounded &&
-        (!options.viewbox ||
-          !withinSearchBounds(item.latitude, item.longitude, options.viewbox))
-      )
-        return false;
-      if (item.placeId === null) return true;
-      if (seen.has(item.placeId)) return false;
-      seen.add(item.placeId);
-      return true;
-    });
   },
   async reverseGeocode({ latitude, longitude }, language = "zh-CN") {
     if (!valid(latitude, longitude)) throw new Error("VENUE_COORDINATES");

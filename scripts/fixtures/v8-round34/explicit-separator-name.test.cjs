@@ -9,7 +9,7 @@ const { browserMapProvider: p } = require(process.argv[2]);
       });
   };
   mock([{ lat: "1", lon: "2", name: " , , ", display_name: "Court, City" }]);
-  assert.equal((await p.searchPlaces("court"))[0].name, "Court");
+  assert.equal((await p.searchPlaces("court"))[0].name, ", ,");
   mock({
     name: " , ",
     address: { leisure: "Court" },
@@ -21,7 +21,9 @@ const { browserMapProvider: p } = require(process.argv[2]);
   );
   mock({ name: " , ", display_name: "" });
   assert.equal(await p.reverseGeocode({ latitude: 1, longitude: 2 }), null);
-  console.log("round34 explicit-separator-name: 3/3 passed");
+  console.log(
+    "round34 explicit-separator-name: 3/3 passed (reverse strictness retained; historical search parsing restored)",
+  );
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

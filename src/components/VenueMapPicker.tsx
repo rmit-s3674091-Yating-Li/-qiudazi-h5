@@ -13,7 +13,6 @@ import {
   type VenueCityBounds,
 } from "../domain/VenueCitySearch";
 import { venueGeolocationFeedback } from "../domain/VenueGeolocationFeedback";
-import { venueSearchFailureMessage } from "../utils/venueSearchError";
 import {
   DEFAULT_VENUE_SHEET_STATE,
   venueSheetRatio,
@@ -347,11 +346,15 @@ export function VenueMapPicker({
             : "暂时无法核实城市边界，请确认候选地点确实位于所选城市。",
         );
       }
-    } catch (error) {
+    } catch {
       if (seq === searchSeq.current) {
         setResults([]);
         setSearchCompleted(false);
-        setError(venueSearchFailureMessage(error, en));
+        setError(
+          en
+            ? "Search is temporarily unavailable. You can still move the map or enter the venue manually."
+            : "地点搜索服务暂时不可用，你仍可以拖动地图或返回手填比赛场馆。",
+        );
       }
     } finally {
       if (seq === searchSeq.current) setSearching(false);
