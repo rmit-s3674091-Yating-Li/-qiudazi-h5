@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+} from "react";
 import { browserMapProvider, type VenuePlace } from "../utils/mapProvider";
 import { collectVenueSearch } from "../domain/VenueSearchResolution";
 import {
@@ -7,6 +13,12 @@ import {
   type VenueCityBounds,
 } from "../domain/VenueCitySearch";
 import { venueGeolocationFeedback } from "../domain/VenueGeolocationFeedback";
+import {
+  DEFAULT_VENUE_SHEET_STATE,
+  venueSheetRatio,
+  venueSheetStateAfterDrag,
+  type VenueSheetState,
+} from "../utils/venueSheetState";
 import "../venue-v3.css";
 
 declare global {
@@ -214,6 +226,10 @@ export function VenueMapPicker({
     [searching, setSearching] = useState(false),
     [searchOpen, setSearchOpen] = useState(false),
     [searchCompleted, setSearchCompleted] = useState(false);
+  const [sheetState, setSheetState] = useState<VenueSheetState>(
+    DEFAULT_VENUE_SHEET_STATE,
+  );
+  const sheetDrag = useRef<{ pointerId: number; startY: number } | null>(null);
   const latestPosition = useRef(position);
   const cityBoundsCache = useRef<{
     city: string;
@@ -543,6 +559,38 @@ export function VenueMapPicker({
     noResultsCopy = en
       ? "No matching places found. Try a shorter venue name."
       : "没有找到匹配地点。可尝试简短名称，或拖动地图手动选点。";
+  function beginSheetDrag(event: PointerEvent<HTMLButtonElement>) {
+    sheetDrag.current = { pointerId: event.pointerId, startY: event.clientY };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+  function finishSheetDrag(event: PointerEvent<HTMLButtonElement>) {
+    const drag = sheetDrag.current;
+    sheetDrag.current = null;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    const availableHeight = window.visualViewport?.height || window.innerHeight;
+    setSheetState((current) =>
+      venueSheetStateAfterDrag(
+        current,
+        event.clientY - drag.startY,
+        availableHeight,
+      ),
+    );
+  }
+  function cancelSheetDrag() {
+    sheetDrag.current = null;
+  }
+  useEffect(() => {
+    const refreshMap = () => {
+      window.setTimeout(() => mapRef.current?.invalidateSize(), 0);
+    };
+    refreshMap();
+    window.visualViewport?.addEventListener("resize", refreshMap);
+    window.addEventListener("resize", refreshMap);
+    return () => {
+      window.visualViewport?.removeEventListener("resize", refreshMap);
+      window.removeEventListener("resize", refreshMap);
+    };
+  }, [sheetState]);
   return (
     <div
       className="venue-map-overlay"
@@ -550,7 +598,15 @@ export function VenueMapPicker({
       aria-modal="true"
       aria-label={en ? "Pick venue" : "选择场馆"}
     >
-      <div className="venue-map-panel venue-picker-v2 venue-picker-v3">
+      <div
+        className="venue-map-panel venue-picker-v2 venue-picker-v3"
+        data-sheet-state={sheetState}
+        style={
+          {
+            "--venue-sheet-ratio": venueSheetRatio(sheetState),
+          } as CSSProperties
+        }
+      >
         <div className="venue-picker-topbar">
           <button
             type="button"
@@ -580,188 +636,208 @@ export function VenueMapPicker({
             ◎
           </button>
         </div>
-        <section className="venue-picker-sheet">
-          <form
-            className="venue-picker-search"
-            onSubmit={(e) => {
-              e.preventDefault();
-              setSearchOpen(true);
-              void searchPlaces();
-            }}
-          >
-            <span className="venue-picker-city">
-              {initialCity || (en ? "City" : "城市")}
-            </span>
-            <input
-              ref={searchInputRef}
-              value={query}
-              onChange={(e) => {
-                const value = e.target.value;
-                searchSeq.current++;
-                setQuery(value);
-                setError("");
-                setResults([]);
-                setSearchCompleted(false);
-                setSearching(false);
-                setSearchOpen(value.trim().length >= 2);
-              }}
-              onFocus={() => {
-                if (results.length) setSearchOpen(true);
-              }}
-              placeholder={en ? "Search venue or address" : "搜索场馆 / 地址"}
-            />
-            <button
-              type="submit"
-              className="secondary"
-              disabled={searching || query.trim().length < 2}
-            >
-              {searching
-                ? en
-                  ? "Searching…"
-                  : "搜索中…"
-                : en
-                  ? "Search"
-                  : "搜索"}
-            </button>
-          </form>
+        <section
+          className="venue-picker-sheet"
+          aria-label={en ? "Venue details" : "场馆信息"}
+        >
           <button
             type="button"
-            className="secondary full venue-picker-current"
-            onClick={locate}
+            className="venue-picker-handle"
+            aria-label={en ? "Adjust venue details panel" : "调整场馆信息面板"}
+            onPointerDown={beginSheetDrag}
+            onPointerUp={finishSheetDrag}
+            onPointerCancel={cancelSheetDrag}
           >
-            {en ? "Use current location" : "使用当前位置"}
+            <span aria-hidden="true" />
           </button>
-          {searchOpen && (
-            <div className="venue-picker-results">
-              <div className="venue-picker-results-meta">
+          <div className="venue-picker-scroll">
+            <form
+              className="venue-picker-search"
+              onSubmit={(e) => {
+                e.preventDefault();
+                setSearchOpen(true);
+                void searchPlaces();
+              }}
+            >
+              <span className="venue-picker-city">
+                {initialCity || (en ? "City" : "城市")}
+              </span>
+              <input
+                ref={searchInputRef}
+                value={query}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  searchSeq.current++;
+                  setQuery(value);
+                  setError("");
+                  setResults([]);
+                  setSearchCompleted(false);
+                  setSearching(false);
+                  setSearchOpen(value.trim().length >= 2);
+                }}
+                onFocus={() => {
+                  if (results.length) setSearchOpen(true);
+                }}
+                placeholder={en ? "Search venue or address" : "搜索场馆 / 地址"}
+              />
+              <button
+                type="submit"
+                className="secondary venue-picker-search-button"
+                aria-label={en ? "Search venues" : "搜索场馆"}
+                disabled={searching || query.trim().length < 2}
+              >
                 {searching
                   ? en
-                    ? "Searching nearby places…"
-                    : "正在搜索相关地点…"
-                  : results.length
-                    ? en
-                      ? `${results.length} suggestions`
-                      : `找到 ${results.length} 个候选`
-                    : ""}
-              </div>
-              {results.length ? (
-                results.map((result) => (
-                  <button
-                    type="button"
-                    key={`${result.placeId || result.name}-${result.latitude}-${result.longitude}`}
-                    className="venue-picker-result"
-                    onMouseDown={(e) => e.preventDefault()}
-                    onClick={() => applyPlace(result)}
-                  >
-                    <strong>{result.name}</strong>
-                    <span>{result.address}</span>
-                  </button>
-                ))
-              ) : !searching && !error && searchCompleted ? (
-                <p className="muted small">{noResultsCopy}</p>
-              ) : null}
-            </div>
-          )}
-          {!searchOpen && (
-            <div
-              className={`venue-map-selection${position ? " is-selected" : ""}`}
-              aria-live="polite"
-            >
-              <div className="venue-picker-selected-row">
-                <span className="venue-picker-radio" aria-hidden="true">
-                  {position ? "✓" : "⌖"}
-                </span>
-                <div>
-                  <strong>{selectedName}</strong>
-                  <p className="muted small">{selectedAddress}</p>
-                </div>
-              </div>
-            </div>
-          )}
-          {searchOpen && !searching && (
+                    ? "Searching…"
+                    : "搜索中…"
+                  : en
+                    ? "Search"
+                    : "搜索"}
+              </button>
+            </form>
             <button
               type="button"
-              className="secondary full"
-              onClick={() => setSearchOpen(false)}
+              className="secondary full venue-picker-current"
+              onClick={locate}
             >
-              {en ? "Use manual details / map pin" : "使用手填信息 / 地图选点"}
+              {en ? "Use current location" : "使用当前位置"}
             </button>
-          )}
-          <div className="venue-picker-manual-fields">
-            <label htmlFor="venue-picker-manual-name">
-              {en ? "Venue name" : "场馆名称"}
-            </label>
-            <input
-              id="venue-picker-manual-name"
-              value={manualName}
-              onChange={(e) => setManualName(e.target.value)}
-              placeholder={en ? "Enter venue name" : "手动输入场馆名称"}
-            />
-            <label htmlFor="venue-picker-manual-address">
-              {en ? "Address" : "地址"}
-            </label>
-            <input
-              id="venue-picker-manual-address"
-              value={manualAddress}
-              onChange={(e) => {
-                setManualAddress(e.target.value);
-                setAddressNeedsConfirmation(false);
-              }}
-              placeholder={en ? "Enter address" : "手动输入地址"}
-            />
-          </div>
-          {addressNeedsConfirmation && (
-            <div className="notice">
-              <p>
-                {en
-                  ? "Location changed. Review the saved address before confirming."
-                  : "位置已改变，请核对地址后再确认；原地址已保留。"}
-              </p>
-              <button
-                type="button"
-                className="secondary"
-                onClick={() => setAddressNeedsConfirmation(false)}
+            {searchOpen && (
+              <div className="venue-picker-results">
+                <div className="venue-picker-results-meta">
+                  {searching
+                    ? en
+                      ? "Searching nearby places…"
+                      : "正在搜索相关地点…"
+                    : results.length
+                      ? en
+                        ? `${results.length} suggestions`
+                        : `找到 ${results.length} 个候选`
+                      : ""}
+                </div>
+                {results.length ? (
+                  results.map((result) => (
+                    <button
+                      type="button"
+                      key={`${result.placeId || result.name}-${result.latitude}-${result.longitude}`}
+                      className="venue-picker-result"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => applyPlace(result)}
+                    >
+                      <strong>{result.name}</strong>
+                      <span>{result.address}</span>
+                    </button>
+                  ))
+                ) : !searching && !error && searchCompleted ? (
+                  <p className="muted small">{noResultsCopy}</p>
+                ) : null}
+              </div>
+            )}
+            {!searchOpen && (
+              <div
+                className={`venue-map-selection${position ? " is-selected" : ""}`}
+                aria-live="polite"
               >
-                {en ? "Confirm entered address" : "确认当前填写的地址"}
-              </button>
+                <div className="venue-picker-selected-row">
+                  <span className="venue-picker-radio" aria-hidden="true">
+                    {position ? "✓" : "⌖"}
+                  </span>
+                  <div>
+                    <strong>{selectedName}</strong>
+                    <p className="muted small">{selectedAddress}</p>
+                  </div>
+                </div>
+              </div>
+            )}
+            {searchOpen && !searching && (
               <button
                 type="button"
-                className="secondary"
+                className="secondary full"
+                onClick={() => setSearchOpen(false)}
+              >
+                {en
+                  ? "Use manual details / map pin"
+                  : "使用手填信息 / 地图选点"}
+              </button>
+            )}
+            <div className="venue-picker-manual-fields">
+              <label htmlFor="venue-picker-manual-name">
+                {en ? "Venue name" : "场馆名称"}
+              </label>
+              <input
+                id="venue-picker-manual-name"
+                value={manualName}
+                onChange={(e) => setManualName(e.target.value)}
+                placeholder={en ? "Enter venue name" : "手动输入场馆名称"}
+              />
+              <label htmlFor="venue-picker-manual-address">
+                {en ? "Address" : "地址"}
+              </label>
+              <input
+                id="venue-picker-manual-address"
+                value={manualAddress}
+                onChange={(e) => {
+                  setManualAddress(e.target.value);
+                  setAddressNeedsConfirmation(false);
+                }}
+                placeholder={en ? "Enter address" : "手动输入地址"}
+              />
+            </div>
+            {addressNeedsConfirmation && (
+              <div className="notice">
+                <p>
+                  {en
+                    ? "Location changed. Review the saved address before confirming."
+                    : "位置已改变，请核对地址后再确认；原地址已保留。"}
+                </p>
+                <button
+                  type="button"
+                  className="venue-picker-keep-address"
+                  onClick={() => setAddressNeedsConfirmation(false)}
+                >
+                  {en ? "Keep original address" : "保留原地址"}
+                </button>
+                <button
+                  type="button"
+                  className="venue-picker-coordinate-only"
+                  onClick={() => {
+                    setManualAddress("");
+                    setAddressNeedsConfirmation(false);
+                  }}
+                >
+                  {en ? "Use coordinates only" : "仅使用坐标"}
+                </button>
+              </div>
+            )}
+            {reverseAddressSuggestion && (
+              <button
+                type="button"
+                className="secondary full venue-picker-suggested-address"
                 onClick={() => {
-                  setManualAddress("");
+                  setManualAddress(reverseAddressSuggestion);
                   setAddressNeedsConfirmation(false);
                 }}
               >
-                {en ? "Use coordinates only" : "仅使用坐标"}
+                {en ? "Use suggested address: " : "使用建议地址："}
+                {reverseAddressSuggestion}
               </button>
-            </div>
-          )}
-          {reverseAddressSuggestion && (
-            <button
-              type="button"
-              className="secondary full"
-              onClick={() => {
-                setManualAddress(reverseAddressSuggestion);
-                setAddressNeedsConfirmation(false);
-              }}
-            >
-              {en ? "Use suggested address: " : "使用建议地址："}
-              {reverseAddressSuggestion}
-            </button>
-          )}
-          {error && <p className="error-text">{error}</p>}
-          {!position && (
-            <button
-              type="button"
-              className="secondary full"
-              disabled={!manualName.trim() && !manualAddress.trim()}
-              onClick={() =>
-                onConfirmManual(manualName.trim(), manualAddress.trim())
-              }
-            >
-              {en ? "Confirm without map location" : "确认手填场馆（不含定位）"}
-            </button>
-          )}
+            )}
+            {error && <p className="error-text">{error}</p>}
+            {!position && (
+              <button
+                type="button"
+                className="secondary full"
+                disabled={!manualName.trim() && !manualAddress.trim()}
+                onClick={() =>
+                  onConfirmManual(manualName.trim(), manualAddress.trim())
+                }
+              >
+                {en
+                  ? "Confirm without map location"
+                  : "确认手填场馆（不含定位）"}
+              </button>
+            )}
+          </div>
           <button
             type="button"
             className="full venue-picker-confirm"

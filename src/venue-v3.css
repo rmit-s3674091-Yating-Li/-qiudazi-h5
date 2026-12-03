@@ -1,5 +1,176 @@
 /* V8 venue picker v3 — keep search and confirmation visible, simplify creation-page map affordance. */
 
+/* V8 mobile sheet: the map stays mounted behind a three-state, gesture-safe panel. */
+.venue-picker-v3.venue-map-panel {
+  position: relative;
+  display: block;
+  width: min(100%, 520px);
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  background: var(--paper, #f6f4ec);
+}
+
+.venue-picker-v3 .venue-picker-topbar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 64px;
+  z-index: 30;
+}
+
+.venue-picker-v3 .venue-picker-map {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.venue-picker-v3 .venue-picker-map .venue-map-canvas {
+  height: 100%;
+  min-height: 0;
+}
+
+.venue-picker-v3 .venue-picker-sheet {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  height: min(
+    calc(var(--venue-sheet-ratio, 0.5) * 100dvh),
+    calc(100dvh - 56px)
+  );
+  min-height: 25dvh;
+  max-height: calc(100dvh - 56px);
+  margin: 0;
+  padding: 8px 14px max(12px, env(safe-area-inset-bottom));
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -10px 30px rgba(37, 45, 39, 0.15);
+  transition: height 0.2s ease;
+}
+
+.venue-picker-v3 .venue-picker-handle {
+  flex: 0 0 28px;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+
+.venue-picker-v3 .venue-picker-handle:active {
+  cursor: grabbing;
+}
+.venue-picker-v3 .venue-picker-handle span {
+  display: block;
+  width: 44px;
+  height: 5px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: #b9c2b2;
+}
+
+.venue-picker-v3 .venue-picker-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 2px 12px;
+  touch-action: pan-y;
+}
+
+.venue-picker-v3 .venue-picker-search {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+
+.venue-picker-v3 .venue-picker-confirm {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  min-height: 50px;
+  margin: 8px 0 0;
+  border-radius: 14px;
+  background: #587345;
+  color: #fff;
+  box-shadow: 0 -8px 18px #fffefa;
+}
+
+.venue-picker-v3 .venue-picker-confirm:disabled {
+  background: #c5cec0;
+  color: #f8faf6;
+}
+
+.venue-picker-v3 .venue-picker-search-button {
+  min-width: 44px;
+  width: 44px;
+  padding-inline: 8px;
+  overflow: hidden;
+  color: transparent;
+  position: relative;
+}
+
+.venue-picker-v3 .venue-picker-search-button::after {
+  content: "⌕";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #53654a;
+  font-size: 22px;
+}
+
+.venue-picker-v3 .venue-picker-suggested-address {
+  min-height: 52px;
+  margin-top: 10px;
+  background: #edf4e8;
+  border-color: #c8d7be;
+  color: #4e6743;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.45;
+}
+
+.venue-picker-v3 .venue-picker-keep-address,
+.venue-picker-v3 .venue-picker-coordinate-only {
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: #68765f;
+  font-weight: 600;
+}
+
+.venue-picker-v3 .venue-picker-coordinate-only {
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+  .venue-picker-v3 .venue-picker-topbar {
+    height: 60px;
+  }
+  .venue-picker-v3 .venue-picker-sheet {
+    max-height: calc(100dvh - 52px);
+    padding-inline: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venue-picker-v3 .venue-picker-sheet {
+    transition: none;
+  }
+}
+
 .venue-picker-v3.venue-map-panel {
   grid-template-rows: 64px clamp(150px, 19dvh, 172px) minmax(0, 1fr);
 }
@@ -21,7 +192,7 @@
   top: 0;
   z-index: 2;
   margin: 0 -2px 8px;
-  box-shadow: 0 5px 16px rgba(39, 48, 41, .055);
+  box-shadow: 0 5px 16px rgba(39, 48, 41, 0.055);
 }
 
 .venue-picker-v3 .venue-picker-current {
@@ -68,7 +239,7 @@
 
 .venue-picker-v3 .leaflet-control-attribution {
   font-size: 9px;
-  opacity: .72;
+  opacity: 0.72;
 }
 
 /* The creation form should present map location as a secondary helper, not a large technical block. */
@@ -172,4 +343,154 @@
 /* Keep the readable address while suppressing the legacy coordinate details. */
 .event-form-page .venue-location-confirmed > details {
   display: none;
+}
+
+/* Final cascade for the three-state mobile sheet. */
+.venue-picker-v3.venue-map-panel {
+  position: relative;
+  display: block;
+  width: min(100%, 520px);
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+.venue-picker-v3 .venue-picker-topbar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 30;
+}
+.venue-picker-v3 .venue-picker-map {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.venue-picker-v3 .venue-picker-map .venue-map-canvas {
+  height: 100%;
+  min-height: 0;
+}
+.venue-picker-v3 .venue-picker-sheet {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  height: min(
+    calc(var(--venue-sheet-ratio, 0.5) * 100dvh),
+    calc(100dvh - 56px)
+  );
+  min-height: 25dvh;
+  max-height: calc(100dvh - 56px);
+  margin: 0;
+  padding: 8px 14px max(12px, env(safe-area-inset-bottom));
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition: height 0.2s ease;
+}
+.venue-picker-v3 .venue-picker-handle {
+  flex: 0 0 28px;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+.venue-picker-v3 .venue-picker-handle:active {
+  cursor: grabbing;
+}
+.venue-picker-v3 .venue-picker-handle span {
+  display: block;
+  width: 44px;
+  height: 5px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: #b9c2b2;
+}
+.venue-picker-v3 .venue-picker-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 2px 12px;
+  touch-action: pan-y;
+}
+.venue-picker-v3 .venue-picker-search {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+.venue-picker-v3 .venue-picker-confirm {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  min-height: 50px;
+  margin: 8px 0 0;
+  border-radius: 14px;
+  background: #587345;
+  color: #fff;
+  box-shadow: 0 -8px 18px #fffefa;
+}
+.venue-picker-v3 .venue-picker-confirm:disabled {
+  background: #c5cec0;
+  color: #f8faf6;
+}
+.venue-picker-v3 .venue-picker-search-button {
+  min-width: 44px;
+  width: 44px;
+  padding-inline: 8px;
+  overflow: hidden;
+  color: transparent;
+  position: relative;
+}
+.venue-picker-v3 .venue-picker-search-button::after {
+  content: "⌕";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #53654a;
+  font-size: 22px;
+}
+.venue-picker-v3 .venue-picker-suggested-address {
+  min-height: 52px;
+  margin-top: 10px;
+  background: #edf4e8;
+  border-color: #c8d7be;
+  color: #4e6743;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.45;
+}
+.venue-picker-v3 .venue-picker-keep-address,
+.venue-picker-v3 .venue-picker-coordinate-only {
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: #68765f;
+  font-weight: 600;
+}
+.venue-picker-v3 .venue-picker-coordinate-only {
+  font-weight: 500;
+  text-decoration: underline;
+}
+@media (max-width: 520px) {
+  .venue-picker-v3 .venue-picker-topbar {
+    height: 60px;
+  }
+  .venue-picker-v3 .venue-picker-sheet {
+    max-height: calc(100dvh - 52px);
+    padding-inline: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .venue-picker-v3 .venue-picker-sheet {
+    transition: none;
+  }
 }
