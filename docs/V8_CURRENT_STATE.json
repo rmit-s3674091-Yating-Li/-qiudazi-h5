@@ -73,8 +73,9 @@
     "No automation may merge main, deploy Production, or move release-candidate without explicit authorization."
   ],
   "reviewed_at": "2026-12-03",
-  "latest_implementation_receipt": "docs/V8_WP01_03_RECEIPT_20261203.json",
-  "latest_implementation_head": "72472e8617d22a0e9396740a7a0521a3cfb81e42",
+  "latest_implementation_receipt": "docs/V8_MAP_QUERY_REGRESSION_RECEIPT_20261203.json",
+  "latest_implementation_head": "f5665d7b5624c79077e83455864a6b88c928fb0c",
+  "latest_map_query_regression_receipt": "docs/V8_MAP_QUERY_REGRESSION_RECEIPT_20261203.json",
   "review_base_sha": "74c2eafd70444505d8b261a3955f036eb81e0aa0",
   "topic_owners_v8": {
     "scope": "docs/V8_CONFIRMED_SCOPE.md",

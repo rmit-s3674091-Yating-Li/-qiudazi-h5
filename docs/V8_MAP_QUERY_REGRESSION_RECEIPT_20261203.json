@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-03",
+  "scope": "V8 venue map query regression",
+  "baseline_preview": {
+    "url": "https://qiudazi-h5-qq59sl3h3-graceharuka233-6548.vercel.app",
+    "build_sha": "e00eb7a95ba61692b68bf02a5729b943c4873199",
+    "build_meta_verified": true
+  },
+  "root_cause": {
+    "status": "CONFIRMED_CODE_DEFECT_AND_EXTERNAL_VARIABILITY",
+    "finding": "The real Nominatim search path returned HTTP 200 application/json for Beijing 绿心公园 and 奥森. The UI catch path discarded the provider error code, so timeout, rate-limit, network, HTTP and malformed-response failures all appeared as the same generic map-service error.",
+    "not_found": [
+      "No Baidu request or Baidu dependency in the active Leaflet + OSM/Nominatim path.",
+      "No panel remount or duplicate request was observed during the successful real browser searches."
+    ]
+  },
+  "implementation": {
+    "commit": "f5665d7b5624c79077e83455864a6b88c928fb0c",
+    "files": [
+      "src/utils/venueSearchError.ts",
+      "src/components/VenueMapPicker.tsx",
+      "scripts/unit-v8-venue-search-error-copy.mjs",
+      "package.json"
+    ],
+    "change": "Preserve provider error codes and present distinct, actionable messages for rate limiting, timeout, network failure, provider unavailability and invalid responses while retaining manual/map fallback."
+  },
+  "verification": {
+    "real_browser": {
+      "green_heart_park": "PASS: 5 real Nominatim candidates, including 城市绿心森林公园 in Beijing",
+      "aosen": "PASS: 1 real Nominatim candidate, 奥林匹克森林公园 in Beijing",
+      "panel_gesture": "PASS: existing half/expanded/collapsed behavior retained"
+    },
+    "automated": {
+      "error_copy": "7 assertions PASS",
+      "venue_sheet": "39/39 PASS",
+      "venue_picker_ui": "PASS",
+      "typescript": "PASS",
+      "prettier": "PASS",
+      "unit_and_postunit": "PASS",
+      "h5_build": "PASS"
+    },
+    "wechat_real_device": "NOT_VERIFIED"
+  },
+  "preview": {
+    "url": "https://qiudazi-h5-brmielq7g-graceharuka233-6548.vercel.app",
+    "deployment_id": "dpl_Dh5S1rjVuh3tiVFfZjAEipSSmnC7",
+    "sha": "f5665d7b5624c79077e83455864a6b88c928fb0c",
+    "status": "READY",
+    "build_meta_verified": true
+  }
+}
