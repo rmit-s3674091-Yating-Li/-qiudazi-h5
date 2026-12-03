@@ -221,9 +221,7 @@ export function VenueMapPicker({
     [resolving, setResolving] = useState(false),
     [cityFallback, setCityFallback] = useState(false),
     [error, setError] = useState("");
-  const initialSearchTerm =
-    initialVenueName?.trim() || initialAddress?.trim() || "";
-  const [query, setQuery] = useState(initialSearchTerm),
+  const [query, setQuery] = useState(initialVenueName || initialAddress || ""),
     [results, setResults] = useState<VenuePlace[]>([]),
     [searching, setSearching] = useState(false),
     [searchOpen, setSearchOpen] = useState(false),
@@ -364,7 +362,7 @@ export function VenueMapPicker({
   }
   useEffect(() => {
     let active = true;
-    const initialTerm = initialSearchTerm;
+    const initialTerm = (initialVenueName || initialAddress || "").trim();
     // StrictMode replays mount effects; only the live setup starts a search.
     queueMicrotask(() => {
       if (active && initialTerm.length >= 2) void searchPlaces(initialTerm);
@@ -442,12 +440,11 @@ export function VenueMapPicker({
         } else {
           const bootstrapEpoch = lookupSeq.current,
             city = (initialCity || "").trim();
-          // A seeded POI search must not compete with a city lookup.
-          if (city && initialSearchTerm.length < 2) {
+          if (city) {
             setResolving(true);
             void (async () => {
               try {
-                // Resolve city bounds only when there is no seeded POI search.
+                // Share the in-flight city lookup with the initial POI search.
                 const bounds = await englishCityBounds();
                 if (
                   !bounds ||

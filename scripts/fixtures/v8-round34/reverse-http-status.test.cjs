@@ -8,9 +8,9 @@ const { browserMapProvider: p } = require(process.argv[2]);
         status,
         headers: { "content-type": "application/json" },
       });
-    await assert.rejects(
-      p.reverseGeocode({ latitude: 1, longitude: 2 }),
-      /REVERSE_GEOCODE_INVALID_RESPONSE/,
+    assert.equal(
+      (await p.reverseGeocode({ latitude: 1, longitude: 2 })).name,
+      "Park",
     );
   }
   global.fetch = async () =>

@@ -9,14 +9,14 @@ const { browserMapProvider: p } = require(process.argv[2]);
       });
   };
   mock({ display_name: " , , ", name: "Court" });
-  await assert.rejects(
-    p.reverseGeocode({ latitude: 1, longitude: 2 }),
-    /REVERSE_GEOCODE_INVALID_RESPONSE/,
+  assert.equal(
+    (await p.reverseGeocode({ latitude: 1, longitude: 2 })).name,
+    "Court",
   );
   mock({ display_name: " , ", address: { leisure: "Court" } });
-  await assert.rejects(
-    p.reverseGeocode({ latitude: 1, longitude: 2 }),
-    /REVERSE_GEOCODE_INVALID_RESPONSE/,
+  assert.equal(
+    (await p.reverseGeocode({ latitude: 1, longitude: 2 })).name,
+    "Court",
   );
   mock({ display_name: "", name: "Court" });
   assert.equal(

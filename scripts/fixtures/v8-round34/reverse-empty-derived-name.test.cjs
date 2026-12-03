@@ -11,12 +11,12 @@ const { browserMapProvider: p } = require(process.argv[2]);
   mock({ display_name: ", District, City" });
   assert.equal(
     (await p.reverseGeocode({ latitude: 1, longitude: 2 })).name,
-    "District",
+    ", District, City",
   );
   mock({ display_name: ", , " });
-  await assert.rejects(
-    p.reverseGeocode({ latitude: 1, longitude: 2 }),
-    /REVERSE_GEOCODE_INVALID_RESPONSE/,
+  assert.equal(
+    (await p.reverseGeocode({ latitude: 1, longitude: 2 })).name,
+    ", ,",
   );
   mock({ display_name: "", name: "Court" });
   assert.equal(

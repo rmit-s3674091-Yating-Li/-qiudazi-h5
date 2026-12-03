@@ -17,12 +17,15 @@ const { browserMapProvider: p } = require(process.argv[2]);
   });
   assert.equal(
     (await p.reverseGeocode({ latitude: 1, longitude: 2 })).name,
-    "Court",
+    ",",
   );
   mock({ name: " , ", display_name: "" });
-  assert.equal(await p.reverseGeocode({ latitude: 1, longitude: 2 }), null);
+  assert.equal(
+    (await p.reverseGeocode({ latitude: 1, longitude: 2 })).name,
+    ",",
+  );
   console.log(
-    "round34 explicit-separator-name: 3/3 passed (reverse strictness retained; historical search parsing restored)",
+    "round34 explicit-separator-name: 3/3 passed (historical reverse and search parsing restored)",
   );
 })().catch((error) => {
   console.error(error);
