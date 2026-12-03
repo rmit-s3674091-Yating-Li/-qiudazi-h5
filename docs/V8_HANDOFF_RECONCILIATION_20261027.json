@@ -1,0 +1,2170 @@
+Warning: truncated output (original token count: 57592)
+Total output lines: 4170
+
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-10-27",
+  "review_base_sha": "3cdb135097014b81cbc043c0ce0ce4d5fcd8f578",
+  "scope": "Research, technical decisions and governance only. No business source, migrations or environment changes.",
+  "inventory_count": 208,
+  "initial_unarchived": 52,
+  "initial_archived": 156,
+  "disposition_counts": {
+    "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE": 30,
+    "CODE_BUNDLE_PENDING": 0,
+    "RESEARCH_INTEGRATED_CODE_PENDING": 11,
+    "DUPLICATE_ARCHIVE_ELIGIBLE": 6,
+    "SUPERSEDED_ARCHIVE_ELIGIBLE": 4,
+    "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED": 156
+  },
+  "archive_rule": "Move eligible sources only after commit, remote readback and validations. Library live directory is authoritative for physical archive outcome.",
+  "additional_reports": [
+    {
+      "source_id": "libfile_3eef51b8575881918c201c67e92b5e32",
+      "role": "8 real requests and cleanup CI"
+    },
+    {
+      "source_id": "libfile_b5016e28b730819182950d098efedd01",
+      "role": "previous reconciliation"
+    },
+    {
+      "source_id": "libfile_b8dce0ad67448191961666f3d422c3e5",
+      "role": "historical tested-source backup; not an additional handoff or current source"
+    }
+  ],
+  "items": [
+    {
+      "source_library_id": "libfile_4756e6a38e008191ae480838c3a90a48",
+      "handoff_id": "qiudazi_v8_p3_20261026_2340_secret_read_scope_and_live_gate",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_2340_secret_read_scope_and_live_gate.md",
+      "created_at": "2026-10-26T15:42:21.657997+00:00",
+      "sha256": "9b02adb90bb7c963cb2a4c116dfb5f3de1b16919f2877733524f2991994a12c0",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": ["api/venue-search-terminal-status.js"],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_42b2589258348191a5a05747719e9064",
+      "handoff_id": "qiudazi_v8_p3_20261026_2240_live_status200_gate",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_2240_live_status200_gate.md",
+      "created_at": "2026-10-26T14:40:35.205746+00:00",
+      "sha256": "5f9eaf5c5fbe64a459b23c3bfec57c4d8536b35aa44256cdaaefae17d10ceab0",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "api/venue-search-terminal-status.js",
+        "api/venue-search.js"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_f93e05674ec4819191fcdaba0d1d5e0f",
+      "handoff_id": "qiudazi_v8_p3_20261026_2240_status200_and_v4_locale_handoff",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_2240_status200_and_v4_locale_handoff.zip",
+      "created_at": "2026-10-26T14:40:35.172787+00:00",
+      "sha256": "47302cfc8126c871ac530f61f456f883b18f7e7fc1705b94d744f47a01791a55",
+      "kind": "code_bundle",
+      "baseline_sha": null,
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "HISTORICAL_SUPERSEDED",
+      "reason": "Retained as historical Baidu/V4 evidence. The current H5 runtime uses Leaflet + OSM/Nominatim; older Baidu applicators are not replayed against the current route.",
+      "repository_targets": ["docs/V8_P3_STATUS_20261025.md"],
+      "code_applied_this_round": false,
+      "blocker": "HISTORICAL_BAIDU_STATUS_200_SUPERSEDED; CURRENT_OSM_ROUTE_VALIDATION_TRACKED_SEPARATELY"
+    },
+    {
+      "source_library_id": "libfile_962b0c0b69088191bfb3be79a57861f3",
+      "handoff_id": "QD-MP-20261026-2201-SHARE-FLOW-MOCK-UI",
+      "source_path": "/球搭子/V8/miniprogram-research/handoffs/20261026-2201_miniprogram-share-intent-offline-ui-wiring_patch_b33f0b5.md",
+      "created_at": "2026-10-26T14:07:04.756510+00:00",
+      "sha256": "16327fd10099b7bc33b89678d092521cc22f3a0c27a2bb233eb1969c59f3b3a4",
+      "kind": "patch",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "apps/wechat-mini/src/core/share-flow-mock.ts",
+        "apps/wechat-mini/src/pages/index/index.tsx",
+        "apps/wechat-mini/tests/share-flow-mock.test.mjs"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "RESEARCH_INTEGRATED_CODE_PENDING",
+      "reason": "This round synchronizes research and governance only; original patch must be replayed against fresh HEAD with complete G1. Do not mark code consumed.",
+      "repository_targets": [
+        "docs/research/miniprogram/miniprogram-implementation-prd.md",
+        "docs/research/miniprogram/handoff.md"
+      ],
+      "code_applied_this_round": false,
+      "blocker": "FRESH_HEAD_BATCH_APPLY_AND_G1_NOT_EXECUTED"
+    },
+    {
+      "source_library_id": "libfile_63fe5f054808819188f2e1d54f2ddbcf",
+      "handoff_id": "qiudazi_v8_p3_20261026_2141_locale_route_addendum_b33f0b57",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_2141_locale_route_addendum_b33f0b57.zip",
+      "created_at": "2026-10-26T13:44:51.363144+00:00",
+      "sha256": "5fba1fdcf00701ade4f0fcdcc501493dd745b11f30299c0efdc9bc68ab197005",
+      "kind": "code_bundle",
+      "baseline_sha": null,
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "DUPLICATE_ARCHIVE_ELIGIBLE",
+      "reason": "Byte-identical archive preserved recursively inside retained qiudazi_v8_p3_20261026_2240_status200_and_v4_locale_handoff.zip",
+      "superseded_by": "qiudazi_v8_p3_20261026_2240_status200_and_v4_locale_handoff.zip",
+      "repository_targets": ["docs/V8_P3_STATUS_20261025.md"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_bae58a337b4081918b0aaab291f24b4c",
+      "handoff_id": "qiudazi_v8_p3_20261026_2141_locale_routing_audit",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_2141_locale_routing_audit.md",
+      "created_at": "2026-10-26T13:44:50.574736+00:00",
+      "sha256": "e88ab04aeb7af74aecf17afff495510a69153fce9e5da60f025ddc179f28e5e4",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "api/venue-search.js",
+        "src/components/VenueMapPicker.tsx",
+        "src/utils/mapProvider.ts"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_1bb85e90f17c8191bfee4059aa2b489d",
+      "handoff_id": "qiudazi_v8_p3_20261026_2044_nested_search_fanout_audit",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_2044_nested_search_fanout_audit.mjs",
+      "created_at": "2026-10-26T12:47:29.050348+00:00",
+      "sha256": "1fd07b0c5a8f9c2a605da20a139b612fc62163fa2470aabdb32f684738b07d0d",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_2b53ebec30a48191a3153c3e09e5f4e3",
+      "handoff_id": "qiudazi_v8_p3_20261026_2044_nested_search_fanout_report",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_2044_nested_search_fanout_report.md",
+      "created_at": "2026-10-26T12:47:28.373189+00:00",
+      "sha256": "cae863b2d8391574ce0d05023e8ba01534db4e3aff59bab29e968d68a9eb56d9",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "api/venue-search.js",
+        "src/components/VenueMapPicker.tsx",
+        "src/domain/VenueSearchResolution.ts",
+        "src/utils/baiduMapProvider.ts"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_ce2a7c2eb5488191afe8c18b55bb480a",
+      "handoff_id": "qiudazi_v8_p3_20261026_1935_architecture_gate_b33f0b57",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_1935_architecture_gate_b33f0b57.zip",
+      "created_at": "2026-10-26T11:38:18.511265+00:00",
+      "sha256": "31dc337285eddea1c7972c0cd8d1d7fd4dab831bc1525211ae1b79b1eb7abaaf",
+      "kind": "code_bundle",
+      "baseline_sha": null,
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_808b7e3cac148191928e38b423e5c578",
+      "handoff_id": "qiudazi_v8_p3_20261026_1935_ak_egress_architecture_decision",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_1935_ak_egress_architecture_decision.md",
+      "created_at": "2026-10-26T11:38:18.472848+00:00",
+      "sha256": "8c049f4aa7f1d113589c7fdc462b390a35ab6d424c3885e66d2d398da43f99f5",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": ["api/venue-search.js"],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_deb5ab6cdca4819195b8563841f28574",
+      "handoff_id": "QD-MP-20261026-1809-HANDOFF-PREFLIGHT",
+      "source_path": "/球搭子/V8/miniprogram-research/handoffs/20261026-1809_miniprogram-handoff-batch-preflight_patch_b33f0b5.md",
+      "created_at": "2026-10-26T10:14:52.548602+00:00",
+      "sha256": "7f4990de5cc9913a66c1f40e1d5d8d57d0b98ef4ff5780645185d644b6f44483",
+      "kind": "patch",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "apps/wechat-mini/scripts/verify-handoff-patches.mjs",
+        "apps/wechat-mini/tests/verify-handoff-patches.test.mjs"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "RESEARCH_INTEGRATED_CODE_PENDING",
+      "reason": "This round synchronizes research and governance only; original patch must be replayed against fresh HEAD with complete G1. Do not mark code consumed.",
+      "repository_targets": [
+        "docs/research/miniprogram/miniprogram-implementation-prd.md",
+        "docs/research/miniprogram/handoff.md"
+      ],
+      "code_applied_this_round": false,
+      "blocker": "FRESH_HEAD_BATCH_APPLY_AND_G1_NOT_EXECUTED"
+    },
+    {
+      "source_library_id": "libfile_aa2fa3cf3f088191abe31343abd85664",
+      "handoff_id": "qiudazi_v8_p3_20261026_1802_readonly_gate_and_deadline_audit",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_1802_readonly_gate_and_deadline_audit.md",
+      "created_at": "2026-10-26T10:05:29.001942+00:00",
+      "sha256": "d4d04a38f09997a8a6df6eac7463571ed3d808ae3440711ef786e730d15edf78",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": ["api/venue-search.js"],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_845395cd59ac8191a310c6dd1b51fa39",
+      "handoff_id": "qiudazi_v8_p3_20261026_1720_batch_candidate_v4_b33f0b57",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_1720_batch_candidate_v4_b33f0b57.zip",
+      "created_at": "2026-10-26T09:19:34.931554+00:00",
+      "sha256": "0ed41717bcf3d04e69b96199739fb341a32ef840b3d36628eef3db770271aec4",
+      "kind": "code_bundle",
+      "baseline_sha": null,
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "DUPLICATE_ARCHIVE_ELIGIBLE",
+      "reason": "Byte-identical archive preserved recursively inside retained qiudazi_v8_p3_20261026_2240_status200_and_v4_locale_handoff.zip",
+      "superseded_by": "qiudazi_v8_p3_20261026_2240_status200_and_v4_locale_handoff.zip",
+      "repository_targets": ["docs/V8_P3_STATUS_20261025.md"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_f89157e583448191810651b487f01ed2",
+      "handoff_id": "qiudazi_v8_p3_20261026_1720_live_gate_and_v4_report",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_1720_live_gate_and_v4_report.md",
+      "created_at": "2026-10-26T09:19:35.088922+00:00",
+      "sha256": "50b3bdda05c877eabf89d24de854478ba7fb65f8081655e27cddd2bbb2337441",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "api/venue-search.js",
+        "src/components/VenueMapPicker.tsx",
+        "src/utils/baiduMapProvider.ts"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_484cc89889308191a59267a4ce75cc64",
+      "handoff_id": "qiudazi_v8_p3_20261026_1640_generic_variants_b33f0b57",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_1640_generic_variants_b33f0b57.zip",
+      "created_at": "2026-10-26T08:37:29.097448+00:00",
+      "sha256": "83cf5437ea3a95aa37026cba5c9dea3c19a9731d0524a360612e60018fa970fe",
+      "kind": "code_bundle",
+      "baseline_sha": null,
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "DUPLICATE_ARCHIVE_ELIGIBLE",
+      "reason": "Byte-identical archive preserved recursively inside retained qiudazi_v8_p3_20261026_2240_status200_and_v4_locale_handoff.zip",
+      "superseded_by": "qiudazi_v8_p3_20261026_2240_status200_and_v4_locale_handoff.zip",
+      "repository_targets": ["docs/V8_P3_STATUS_20261025.md"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_df1fd070c3e88191a70513fd58da8fb5",
+      "handoff_id": "qiudazi_v8_p3_20261026_1640_variant_coverage",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_1640_variant_coverage.json",
+      "created_at": "2026-10-26T08:37:28.944537+00:00",
+      "sha256": "0eef1d45f1f16acbd9cd4786f5e68600ff0769adf6e831384764a26303971c03",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_ce41970a66d08191b7e3e0cd21a78573",
+      "handoff_id": "QD-MP-20261026-1512-SCORE-RECEIPT-GATE",
+      "source_path": "/球搭子/V8/miniprogram-research/handoffs/20261026-1512_miniprogram-participant-score-receipt-integrity_patch_b33f0b5.md",
+      "created_at": "2026-10-26T07:17:44.813112+00:00",
+      "sha256": "25677cc33a3f5b755eedb9ebcf149031fe4800147fa2449827cb7bde9185a02a",
+      "kind": "patch",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "apps/wechat-mini/src/core/participant-score-receipt-gate.ts",
+        "apps/wechat-mini/tests/participant-score-receipt-gate.test.mjs"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "RESEARCH_INTEGRATED_CODE_PENDING",
+      "reason": "This round synchronizes research and governance only; original patch must be replayed against fresh HEAD with complete G1. Do not mark code consumed.",
+      "repository_targets": [
+        "docs/research/miniprogram/miniprogram-implementation-prd.md",
+        "docs/research/miniprogram/handoff.md"
+      ],
+      "code_applied_this_round": false,
+      "blocker": "FRESH_HEAD_BATCH_APPLY_AND_G1_NOT_EXECUTED"
+    },
+    {
+      "source_library_id": "libfile_31d3e7cc97f08191b082c744d412444b",
+      "handoff_id": "qiudazi_v8_p3_20261026_1515_query_variant_audit",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_1515_query_variant_audit.md",
+      "created_at": "2026-10-26T07:17:39.829843+00:00",
+      "sha256": "e7187f81795c9b56a7db0f0bafdb6f41ac5b55acd1e237d2f8afd266ff1c28fc",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": ["api/venue-search.js"],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_965eaee786fc8191b28df3cbf39f4af6",
+      "handoff_id": "qiudazi_v8_p3_20261026_1515_variant_probe",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_1515_variant_probe.mjs",
+      "created_at": "2026-10-26T07:17:38.665141+00:00",
+      "sha256": "7f58d47d2674dfe4acec3965fc747a51f9f160a76aa5026a8e3c1931c48d437b",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_e52b0cf0c3d08191a15325c1f5b49408",
+      "handoff_id": "qiudazi_v8_p3_20261026_1445_dependency_gate_report",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_1445_dependency_gate_report.md",
+      "created_at": "2026-10-26T06:48:14.106667+00:00",
+      "sha256": "45da6aa084bca67afc8a31403edf2db943e5b67750f747b4d2650e2ecde05186",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "scripts/unit-baidu-map-provider.mjs",
+        "scripts/unit-v8-venue-search-failure-state.mjs"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_e6316d04b1b481919b22ff3408a886fe",
+      "handoff_id": "qiudazi_v8_p3_20261026_1445_batch_candidate_dependency_gate_b33f0b57",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_1445_batch_candidate_dependency_gate_b33f0b57.zip",
+      "created_at": "2026-10-26T06:48:13.973845+00:00",
+      "sha256": "2838a67ddf5878795a28b266c335cebb5df0e65071ef534bab14a7ca04827c95",
+      "kind": "code_bundle",
+      "baseline_sha": null,
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "SUPERSEDED_ARCHIVE_ELIGIBLE",
+      "reason": "1520 explicitly superseded by 1913 V2; 1135/1307/1445 contain identical three child packages retained in V4, whose preflight also resolves dependencies and adds generic variants.",
+      "superseded_by": "qiudazi_v8_p3_20261026_2240_status200_and_v4_locale_handoff.zip",
+      "repository_targets": ["docs/V8_P3_STATUS_20261025.md"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_45bdfa0309f0819187a09b9a60e6a834",
+      "handoff_id": "qiudazi_v8_p3_20261026_1307_batch_candidate_post_apply_gate_b33f0b57",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_1307_batch_candidate_post_apply_gate_b33f0b57.zip",
+      "created_at": "2026-10-26T05:10:01.268780+00:00",
+      "sha256": "b9a6ec67b8de559adc14ffca6a1cd80f9efa521ce73ada5e60740634136a1982",
+      "kind": "code_bundle",
+      "baseline_sha": null,
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "SUPERSEDED_ARCHIVE_ELIGIBLE",
+      "reason": "1520 explicitly superseded by 1913 V2; 1135/1307/1445 contain identical three child packages retained in V4, whose preflight also resolves dependencies and adds generic variants.",
+      "superseded_by": "qiudazi_v8_p3_20261026_2240_status200_and_v4_locale_handoff.zip",
+      "repository_targets": ["docs/V8_P3_STATUS_20261025.md"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_6de70a866c748191809821184ea02cc2",
+      "handoff_id": "qiudazi_v8_p3_20261026_1309_post_apply_test_gate_report",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_1309_post_apply_test_gate_report.md",
+      "created_at": "2026-10-26T05:10:01.008218+00:00",
+      "sha256": "b4ae7bb91bba37d8fbb0e10bb2fc8d2fe572ba6533764ff683a82f73edda8aa6",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": ["api/venue-search.js"],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_e2c5be6d5c90819181ed3e4183efca0b",
+      "handoff_id": "QD-MP-20261026-1211-PHOTO-UPLOAD-GATE",
+      "source_path": "/球搭子/V8/miniprogram-research/handoffs/20261026-1211_miniprogram-photo-upload-consent-actor-gate_patch_b33f0b5.md",
+      "created_at": "2026-10-26T04:15:18.107066+00:00",
+      "sha256": "eaaeb71d2e46e0a59ce6a34f024e2f7272fcf75c084c5310e9e3b8faff5d0dde",
+      "kind": "patch",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "apps/wechat-mini/src/core/photo-upload-gate.ts",
+        "apps/wechat-mini/tests/photo-upload-gate.test.mjs"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "RESEARCH_INTEGRATED_CODE_PENDING",
+      "reason": "This round synchronizes research and governance only; original patch must be replayed against fresh HEAD with complete G1. Do not mark code consumed.",
+      "repository_targets": [
+        "docs/research/miniprogram/miniprogram-implementation-prd.md",
+        "docs/research/miniprogram/handoff.md"
+      ],
+      "code_applied_this_round": false,
+      "blocker": "FRESH_HEAD_BATCH_APPLY_AND_G1_NOT_EXECUTED"
+    },
+    {
+      "source_library_id": "libfile_55f5c4e073f88191991861190723cc1f",
+      "handoff_id": "qiudazi_v8_p3_20261026_1135_batch_candidate_b33f0b57",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_1135_batch_candidate_b33f0b57.zip",
+      "created_at": "2026-10-26T03:35:26.645290+00:00",
+      "sha256": "9dfc855f832ca1c4bd52f74d9f23487cf265fdab6409513d12f55870d119f6e1",
+      "kind": "code_bundle",
+      "baseline_sha": null,
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "SUPERSEDED_ARCHIVE_ELIGIBLE",
+      "reason": "1520 explicitly superseded by 1913 V2; 1135/1307/1445 contain identical three child packages retained in V4, whose preflight also resolves dependencies and adds generic variants.",
+      "superseded_by": "qiudazi_v8_p3_20261026_2240_status200_and_v4_locale_handoff.zip",
+      "repository_targets": ["docs/V8_P3_STATUS_20261025.md"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_914902b3d0a0819195e6f164b8aefb5c",
+      "handoff_id": "QD-MP-20261026-0910-ACTOR-SCOPED-CACHE",
+      "source_path": "/球搭子/V8/miniprogram-research/handoffs/20261026-0910_miniprogram-actor-scoped-cache-fail-closed_patch_b33f0b5.md",
+      "created_at": "2026-10-26T01:13:05.698524+00:00",
+      "sha256": "68b4f102219d4d0ce67b98990299688495c2b178d1a077d74a8fe14081037891",
+      "kind": "patch",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "apps/wechat-mini/src/core/scoped-cache.ts",
+        "apps/wechat-mini/tests/scoped-cache.test.mjs"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "RESEARCH_INTEGRATED_CODE_PENDING",
+      "reason": "This round synchronizes research and governance only; original patch must be replayed against fresh HEAD with complete G1. Do not mark code consumed.",
+      "repository_targets": [
+        "docs/research/miniprogram/miniprogram-implementation-prd.md",
+        "docs/research/miniprogram/handoff.md"
+      ],
+      "code_applied_this_round": false,
+      "blocker": "FRESH_HEAD_BATCH_APPLY_AND_G1_NOT_EXECUTED"
+    },
+    {
+      "source_library_id": "libfile_c14200643cb08191908468683dc41dd9",
+      "handoff_id": "qiudazi_v8_p3_20261026_0910_batch_preflight_and_auth_blocker",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_0910_batch_preflight_and_auth_blocker.json",
+      "created_at": "2026-10-26T01:10:58.135517+00:00",
+      "sha256": "a64d4fe4d0cf6bad07b7d87ed4290402a76472b0ac6ec775696c190bccbc2160",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_d6f641ccfce881919db7f74009337c73",
+      "handoff_id": "qiudazi_v8_p3_20261026_0910_batch_preflight_and_auth_blocker",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_0910_batch_preflight_and_auth_blocker.md",
+      "created_at": "2026-10-26T01:10:57.133934+00:00",
+      "sha256": "42f4f3423d66245ae26adcdfba2133908263cd985fc84ab0c6d2e3ccdb234d8d",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "api/venue-search.js",
+        "scripts/unit-v8-venue-poi-regression.mjs",
+        "scripts/unit-v8-venue-search-upstream-contract.mjs",
+        "scripts/v8-venue-poi-regression.mjs",
+        "src/components/VenueMapPicker.tsx",
+        "src/utils/baiduMapProvider.ts"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_52d39aa3e6088191b3e9545cf32707dd",
+      "handoff_id": "qiudazi_v8_p3_20261026_0850_client_partial_feedback_report",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_0850_client_partial_feedback_report.md",
+      "created_at": "2026-10-26T00:54:23.835273+00:00",
+      "sha256": "875bc5fc698a3b1cd74da21144d89f7db81b2021995cae7fb88678ba5267f5af",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "src/components/VenueMapPicker.tsx",
+        "src/utils/baiduMapProvider.ts"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_17b5df458a1081919d5a8b2733c89eeb",
+      "handoff_id": "qiudazi_v8_p3_20261026_0850_client_partial_feedback_b33f0b57",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_0850_client_partial_feedback_b33f0b57.zip",
+      "created_at": "2026-10-26T00:54:23.510286+00:00",
+      "sha256": "a6d67e82fa603ceaec4683d60ecff3de2220e7455e367dc07a9c79aa5e1b78cb",
+      "kind": "code_bundle",
+      "baseline_sha": null,
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "DUPLICATE_ARCHIVE_ELIGIBLE",
+      "reason": "Byte-identical archive preserved recursively inside retained qiudazi_v8_p3_20261026_2240_status200_and_v4_locale_handoff.zip",
+      "superseded_by": "qiudazi_v8_p3_20261026_2240_status200_and_v4_locale_handoff.zip",
+      "repository_targets": ["docs/V8_P3_STATUS_20261025.md"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_d62c16ff4cbc81919c26b56d499ef865",
+      "handoff_id": "qiudazi_v8_p3_20261026_0745_partial_health_patch_b33f0b57",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_0745_partial_health_patch_b33f0b57.zip",
+      "created_at": "2026-10-25T23:49:05.897315+00:00",
+      "sha256": "637f798781d01b11c167326e95272085bd886b4befdcd7c43bcfb73071e1bfa3",
+      "kind": "code_bundle",
+      "baseline_sha": null,
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "DUPLICATE_ARCHIVE_ELIGIBLE",
+      "reason": "Byte-identical archive preserved recursively inside retained qiudazi_v8_p3_20261026_2240_status200_and_v4_locale_handoff.zip",
+      "superseded_by": "qiudazi_v8_p3_20261026_2240_status200_and_v4_locale_handoff.zip",
+      "repository_targets": ["docs/V8_P3_STATUS_20261025.md"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_65d9663982008191bedc236743700740",
+      "handoff_id": "qiudazi_v8_p3_20261026_0650_partial_health_gap",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_0650_partial_health_gap.md",
+      "created_at": "2026-10-25T22:50:56.165359+00:00",
+      "sha256": "f208c291fb9369a9b36ec93168d6c0f0b9de6347c32cc90660db00e5775997b3",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": ["api/venue-search.js"],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_4b4b438920888191995c7784b606be9e",
+      "handoff_id": "QD-MP-20261026-0610-CREDENTIAL-URL-HEADER-GUARD",
+      "source_path": "/球搭子/V8/miniprogram-research/handoffs/20261026-0610_miniprogram-credential-url-header-guard_patch_b33f0b5.md",
+      "created_at": "2026-10-25T22:12:48.582755+00:00",
+      "sha256": "b3142e4eb401590b10a74af7d11eb5b0e67cafe96f8dfc9157b445b507af1c09",
+      "kind": "patch",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "apps/wechat-mini/src/core/trusted-endpoint.ts",
+        "apps/wechat-mini/tests/trusted-endpoint-credential-leak.test.mjs"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "RESEARCH_INTEGRATED_CODE_PENDING",
+      "reason": "This round synchronizes research and governance only; original patch must be replayed against fresh HEAD with complete G1. Do not mark code consumed.",
+      "repository_targets": [
+        "docs/research/miniprogram/miniprogram-implementation-prd.md",
+        "docs/research/miniprogram/handoff.md"
+      ],
+      "code_applied_this_round": false,
+      "blocker": "FRESH_HEAD_BATCH_APPLY_AND_G1_NOT_EXECUTED"
+    },
+    {
+      "source_library_id": "libfile_b0fb6ccf25d88191ae867872150cb38f",
+      "handoff_id": "qiudazi_v8_p3_20261026_0510_architecture_decision_gate",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_0510_architecture_decision_gate.md",
+      "created_at": "2026-10-25T21:04:25.990882+00:00",
+      "sha256": "17765d2c7e7a02ca0d533a024c0ba73d3d631a9de74c54e18117d2994d64d651",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "api/venue-search.js",
+        "src/components/VenueMapPicker.tsx",
+        "src/utils/baiduMapProvider.ts"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_997768ee1c508191b5c80dbbaae4bb59",
+      "handoff_id": "QD-MP-20261026-0310-ACTOR-SCOPED-ASYNC-READ",
+      "source_path": "/球搭子/V8/miniprogram-research/handoffs/20261026-0310_miniprogram-actor-scoped-async-read_patch_b33f0b5.md",
+      "created_at": "2026-10-25T19:09:06.008705+00:00",
+      "sha256": "7053f764411d561551049ef50fd4dcc80bcd409c432b11b6c05f100ff992a2ec",
+      "kind": "patch",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "apps/wechat-mini/src/core/actor-scoped-read.ts",
+        "apps/wechat-mini/tests/actor-scoped-read.test.mjs"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "RESEARCH_INTEGRATED_CODE_PENDING",
+      "reason": "This round synchronizes research and governance only; original patch must be replayed against fresh HEAD with complete G1. Do not mark code consumed.",
+      "repository_targets": [
+        "docs/research/miniprogram/miniprogram-implementation-prd.md",
+        "docs/research/miniprogram/handoff.md"
+      ],
+      "code_applied_this_round": false,
+      "blocker": "FRESH_HEAD_BATCH_APPLY_AND_G1_NOT_EXECUTED"
+    },
+    {
+      "source_library_id": "libfile_da16dde00a1081919717103656b86970",
+      "handoff_id": "qiudazi_v8_p3_static_rank_probe_20261026",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_static_rank_probe_20261026.mjs",
+      "created_at": "2026-10-25T16:44:59.405831+00:00",
+      "sha256": "9d11ccee42067ff689873aac067fa417bfc58b8e4738db74576171f33b2ce296",
+      "kind": "evidence",
+      "baseline_sha": null,
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_5147982f53248191926c51a8cd73abfc",
+      "handoff_id": "qiudazi_v8_p3_20261026_0043_official_240_and_live_gate",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261026_0043_official_240_and_live_gate.md",
+      "created_at": "2026-10-25T16:44:59.181477+00:00",
+      "sha256": "b2cf13f7cb38a64bd0d4a9192ac548dda1df6f01bea1afd7a17481c9afcca8b2",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "api/venue-search-terminal-status.js",
+        "api/venue-search.js",
+        "scripts/v8-venue-poi-regression.mjs",
+        "src/components/VenueMapPicker.tsx",
+        "src/utils/baiduMapProvider.ts",
+        "src/utils/mapProvider.ts"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_56deae068ae88191bf59d756db061a3c",
+      "handoff_id": "QD-MP-20261026-0010-VENUE-SEARCH-OUTCOME",
+      "source_path": "/球搭子/V8/miniprogram-research/handoffs/20261026-0010_miniprogram-venue-search-outcome-fail-closed_patch_b33f0b5.md",
+      "created_at": "2026-10-25T16:13:59.465140+00:00",
+      "sha256": "55431dcdd05da05ae4e1afeeea71bf56ebe85e8a782d03da9757e25ae5145f7d",
+      "kind": "patch",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "apps/wechat-mini/src/core/ports.ts",
+        "apps/wechat-mini/src/core/venue-search.ts",
+        "apps/wechat-mini/tests/offline.test.mjs",
+        "apps/wechat-mini/tests/venue-search-status.test.mjs"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "RESEARCH_INTEGRATED_CODE_PENDING",
+      "reason": "This round synchronizes research and governance only; original patch must be replayed against fresh HEAD with complete G1. Do not mark code consumed.",
+      "repository_targets": [
+        "docs/research/miniprogram/miniprogram-implementation-prd.md",
+        "docs/research/miniprogram/handoff.md"
+      ],
+      "code_applied_this_round": false,
+      "blocker": "FRESH_HEAD_BATCH_APPLY_AND_G1_NOT_EXECUTED"
+    },
+    {
+      "source_library_id": "libfile_4889d1a2ed7081919391b4200aa43c1f",
+      "handoff_id": "qiudazi_v8_p3_20261025_2328_live_build_meta_gate",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261025_2328_live_build_meta_gate.md",
+      "created_at": "2026-10-25T15:28:40.939493+00:00",
+      "sha256": "812241071eced42dcfbd8b106cbd8c98331244a87ed658321586a62c9a18c8b2",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "api/venue-search.js",
+        "scripts/v8-venue-poi-regression.mjs",
+        "src/components/VenueMapPicker.tsx",
+        "src/utils/baiduMapProvider.ts",
+        "src/utils/mapProvider.ts"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_3214303fd7fc81919c70e860be6a0ac9",
+      "handoff_id": "qiudazi_v8_p3_20261025_2251_ak_metadata_redeploy_gate",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261025_2251_ak_metadata_redeploy_gate.md",
+      "created_at": "2026-10-25T14:53:03.704141+00:00",
+      "sha256": "d9ab9fa6432161c9511954aad92f6f5b556fda89f7e110678bf834172ef09b01",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": ["scripts/v8-venue-poi-regression.mjs"],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_0fdc082f1b5481918a30f24a4cd6eaf4",
+      "handoff_id": "QD-MP-20261025-2110-IDENTITY-PROOF-CLOCK-FAIL-CLOSED",
+      "source_path": "/球搭子/V8/miniprogram-research/handoffs/20261025-2110_miniprogram-identity-proof-clock-fail-closed_patch_b33f0b5.md",
+      "created_at": "2026-10-25T13:14:54.499015+00:00",
+      "sha256": "1863272669c3434b6a19d76f34e26fc4ad2cd30dba3e464ab7da65e49414effc",
+      "kind": "patch",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "apps/wechat-mini/src/core/identity-mock.ts",
+        "apps/wechat-mini/tests/identity-proof-time-fail-closed.test.mjs"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "RESEARCH_INTEGRATED_CODE_PENDING",
+      "reason": "This round synchronizes research and governance only; original patch must be replayed against fresh HEAD with complete G1. Do not mark code consumed.",
+      "repository_targets": [
+        "docs/research/miniprogram/miniprogram-implementation-prd.md",
+        "docs/research/miniprogram/handoff.md"
+      ],
+      "code_applied_this_round": false,
+      "blocker": "FRESH_HEAD_BATCH_APPLY_AND_G1_NOT_EXECUTED"
+    },
+    {
+      "source_library_id": "libfile_2573d62e2cd881919f91e7844f8282aa",
+      "handoff_id": "qiudazi_v8_p3_20261025_1913_upstream_gate_v2_report",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261025_1913_upstream_gate_v2_report.md",
+      "created_at": "2026-10-25T11:15:49.282923+00:00",
+      "sha256": "04a35ba96354919714ddd686d359617cf7ccc9eade40e4715caece0fe9097045",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "api/venue-search.js",
+        "scripts/unit-v8-venue-poi-regression.mjs",
+        "scripts/v8-venue-poi-regression.mjs",
+        "src/components/VenueMapPicker.tsx",
+        "src/utils/baiduMapProvider.ts"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_f744895d67088191ae338738f4912199",
+      "handoff_id": "qiudazi_v8_p3_20261025_1913_acceptance_gate_v2_b33f0b57",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261025_1913_acceptance_gate_v2_b33f0b57.zip",
+      "created_at": "2026-10-25T11:15:49.163408+00:00",
+      "sha256": "e9dfd9362e8cfd0e6105cd10608920c60c25c3f83cd3e98f9e595487b18052ed",
+      "kind": "code_bundle",
+      "baseline_sha": null,
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "DUPLICATE_ARCHIVE_ELIGIBLE",
+      "reason": "Byte-identical archive preserved recursively inside retained qiudazi_v8_p3_20261026_2240_status200_and_v4_locale_handoff.zip",
+      "superseded_by": "qiudazi_v8_p3_20261026_2240_status200_and_v4_locale_handoff.zip",
+      "repository_targets": ["docs/V8_P3_STATUS_20261025.md"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_fae31fb38af8819181a3a96d2783a3da",
+      "handoff_id": "QD-MP-20261025-1806-LAUNCH-INTENT-FAIL-CLOSED",
+      "source_path": "/球搭子/V8/miniprogram-research/handoffs/20261025-1806_miniprogram-launch-intent-parse-fail-closed_patch_b33f0b5.md",
+      "created_at": "2026-10-25T10:06:46.637538+00:00",
+      "sha256": "52b261b68cf23d2937d68b272ca2324ef0d6bce6b4fa3a29394343f556af52b8",
+      "kind": "patch",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "apps/wechat-mini/src/core/launch-intent.ts",
+        "apps/wechat-mini/tests/launch-intent-throwing-input.test.mjs"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "RESEARCH_INTEGRATED_CODE_PENDING",
+      "reason": "This round synchronizes research and governance only; original patch must be replayed against fresh HEAD with complete G1. Do not mark code consumed.",
+      "repository_targets": [
+        "docs/research/miniprogram/miniprogram-implementation-prd.md",
+        "docs/research/miniprogram/handoff.md"
+      ],
+      "code_applied_this_round": false,
+      "blocker": "FRESH_HEAD_BATCH_APPLY_AND_G1_NOT_EXECUTED"
+    },
+    {
+      "source_library_id": "libfile_ee50da98b5a88191908161b60b8956e7",
+      "handoff_id": "qiudazi_v8_p3_20261025_1615_exact_sha_preview_gate",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261025_1615_exact_sha_preview_gate.json",
+      "created_at": "2026-10-25T08:16:43.230379+00:00",
+      "sha256": "48a03a17fc207881dedc28448b202da8e0a6caf00e1a733c6f5d9a06d993ff8c",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_bc3195ae7acc819192e119edd65da041",
+      "handoff_id": "qiudazi_v8_p3_20261025_1615_exact_sha_preview_gate",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261025_1615_exact_sha_preview_gate.md",
+      "created_at": "2026-10-25T08:16:43.044113+00:00",
+      "sha256": "0bc77a4dca382aaf9e1d83215945bf8581df27616257fdeec9f18713503cb9ff",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "scripts/unit-v8-venue-poi-regression.mjs",
+        "scripts/v8-venue-poi-regression.mjs"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_6fcfc590afb08191871256d7cd269d4f",
+      "handoff_id": "qiudazi_v8_p3_20261025_1520_partial_upstream_gate_b33f0b57",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261025_1520_partial_upstream_gate_b33f0b57.zip",
+      "created_at": "2026-10-25T07:23:36.331270+00:00",
+      "sha256": "ec792bf571b15b7c908f79c1375969fe043c7836d85d99d9aea21e32cd9dfd58",
+      "kind": "code_bundle",
+      "baseline_sha": null,
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "SUPERSEDED_ARCHIVE_ELIGIBLE",
+      "reason": "1520 explicitly superseded by 1913 V2; 1135/1307/1445 contain identical three child packages retained in V4, whose preflight also resolves dependencies and adds generic variants.",
+      "superseded_by": "qiudazi_v8_p3_20261026_2240_status200_and_v4_locale_handoff.zip",
+      "repository_targets": ["docs/V8_P3_STATUS_20261025.md"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_693bb1e840e08191b663acb1f30da7a6",
+      "handoff_id": "QD-MP-20261025-1509-PENDING-INTENT-FAIL-CLOSED",
+      "source_path": "/球搭子/V8/miniprogram-research/handoffs/20261025-1509_miniprogram-pending-intent-fail-closed_patch_b33f0b5.md",
+      "created_at": "2026-10-25T07:13:10.401794+00:00",
+      "sha256": "2487063afc9f0ac88a6540882c7ba90b32d9dfce5b396df7504d6d1a2694ca6d",
+      "kind": "patch",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "apps/wechat-mini/src/core/pending-intent.ts",
+        "apps/wechat-mini/tests/pending-intent-fail-closed.test.mjs"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "RESEARCH_INTEGRATED_CODE_PENDING",
+      "reason": "This round synchronizes research and governance only; original patch must be replayed against fresh HEAD with complete G1. Do not mark code consumed.",
+      "repository_targets": [
+        "docs/research/miniprogram/miniprogram-implementation-prd.md",
+        "docs/research/miniprogram/handoff.md"
+      ],
+      "code_applied_this_round": false,
+      "blocker": "FRESH_HEAD_BATCH_APPLY_AND_G1_NOT_EXECUTED"
+    },
+    {
+      "source_library_id": "libfile_3f274fbae02c8191b7aa8e61bf5f3e6e",
+      "handoff_id": "qiudazi_v8_p3_20261025_1325_post_integration_gate_b33f0b57",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261025_1325_post_integration_gate_b33f0b57.zip",
+      "created_at": "2026-10-25T05:25:27.826607+00:00",
+      "sha256": "500fcd6a8c9f3ee671e568dc58d2e7ad379641a6f25d8057a8d42c4c9d271bbe",
+      "kind": "code_bundle",
+      "baseline_sha": null,
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_e1c1b374964c8191b4c4ae55464e3dac",
+      "handoff_id": "qiudazi_v8_p3_20261025_1325_post_integration_gate_b33f0b57",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261025_1325_post_integration_gate_b33f0b57.json",
+      "created_at": "2026-10-25T05:25:27.520660+00:00",
+      "sha256": "525b99e3f55117b753b28519e7941032037bb468ad2a95174e7da44c90703db1",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_d53bd1bfb76081918cae78003269472c",
+      "handoff_id": "qiudazi_v8_p3_20261025_1325_post_integration_gate_b33f0b57",
+      "source_path": "/球搭子/V8/handoffs/qiudazi_v8_p3_20261025_1325_post_integration_gate_b33f0b57.md",
+      "created_at": "2026-10-25T05:25:26.943952+00:00",
+      "sha256": "fad54739b4b6cb6d3a771753692ded4984f4de0abf61170b262a25f6ea5a1cf6",
+      "kind": "evidence",
+      "baseline_sha": "b33f0b57d9752878d513722e3f4f01528fb0808c",
+      "candidate_targets": [
+        "api/venue-search-health.js",
+        "api/venue-search-relevance.js",
+        "api/venue-search-terminal-status.js",
+        "api/venue-search.js",
+        "docs/V8_P3_STATUS_20261025.md",
+        "scripts/v8-venue-poi-regression.mjs",
+        "src/components/VenueMapPicker.tsx",
+        "src/utils/baiduMapProvider.ts"
+      ],
+      "already_archived": false,
+      "requires_new_user_approval": false,
+      "disposition": "EVIDENCE_INTEGRATED_ARCHIVE_ELIGIBLE",
+      "reason": "Historical diagnostic, static probe or no-code package; findings and limitations integrated. Newer 23:48 controlled matrix supersedes old login/Preview/status uncertainty, not unfinished code.",
+      "repository_targets": [
+        "docs/V8_P3_STATUS_20261025.md",
+        "docs/research/miniprogram/miniprogram-implementation-prd.md"
+      ],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_b00ef885eda88191ac56db418f420b5f",
+      "handoff_id": "QD-MP-20261025-1208-IDENTITY-CLOCK-ROLLBACK",
+      "source_path": "/球搭子/V8/miniprogram-research/handoffs/consumed/20261025-1208_miniprogram-identity-clock-rollback-fail-closed_patch_c351416.md",
+      "created_at": "2026-10-25T04:07:37.452120+00:00",
+      "sha256": "f82d7134d8c8c246de8c7ec6382d3ccf7d704824a580403e92b2f4ca0cc42e9a",
+      "kind": "patch",
+      "baseline_sha": "c3514165b67f0c716e70151c2017302d2aaeeae6",
+      "candidate_targets": [
+        "apps/wechat-mini/src/core/identity-mock.ts",
+        "apps/wechat-mini/tests/identity-clock-rollback.test.mjs"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consum…27592 tokens truncated…ts/PlatformAdminPhotoRemovalAction.tsx",
+        "src/domain/PlatformAdminPhotoRemoval.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_b522fccd6f748191b20ff13b0c31028a",
+      "handoff_id": "V8-PATCH-20261020-0213-p2-feedback-resolution-terminal-error",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261020-0213_p2-feedback-resolution-terminal-error_74b1dd4.md",
+      "created_at": "2026-10-19T18:13:21.258828+00:00",
+      "sha256": "97793eb05e7516715419d56c2289649c6ba795ad1bf4727208f0d07fad62da2c",
+      "kind": "evidence",
+      "baseline_sha": "74b1dd41e3de1e1f4c40551fe721f402d11bb027",
+      "candidate_targets": [
+        "scripts/unit-v8-platform-admin-feedback-resolution-action.mjs",
+        "src/domain/PlatformAdminFeedbackResolution.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_a355fdfd09508191a639138ef9c70025",
+      "handoff_id": "V8-PATCH-20261020-0155-p2-report-resolution-terminal-error",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261020-0155_p2-report-resolution-terminal-error_74b1dd4.md",
+      "created_at": "2026-10-19T17:55:57.114371+00:00",
+      "sha256": "231d8a054c6696e596584a57f608f0eff750ce19dccc696f6f154ef89b2c2f55",
+      "kind": "evidence",
+      "baseline_sha": "74b1dd41e3de1e1f4c40551fe721f402d11bb027",
+      "candidate_targets": [
+        "scripts/unit-v8-platform-admin-report-resolution-client.mjs",
+        "src/domain/PlatformAdminReportResolution.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_44121cdb6ba08191846e68133e48b238",
+      "handoff_id": "V8-PATCH-20261020-0027-p2-admin-cancel-terminal-retry",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261020-0027_p2-admin-cancel-terminal-retry_74b1dd4.md",
+      "created_at": "2026-10-19T16:27:51.092758+00:00",
+      "sha256": "914ed2ad416e4a9a2c1d57e3f7addab3d3080560a9f403d25ccdfdbb741e40c3",
+      "kind": "evidence",
+      "baseline_sha": "74b1dd41e3de1e1f4c40551fe721f402d11bb027",
+      "candidate_targets": [
+        "scripts/unit-v8-platform-admin-event-cancel-action.mjs",
+        "src/domain/PlatformAdminEventCancel.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_7e062d692ab081918769d3fcd38655d2",
+      "handoff_id": "V8-PATCH-20261019-2304-p1-finished-live-undo-confirmation",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-2304_p1-finished-live-undo-confirmation_74b1dd4.md",
+      "created_at": "2026-10-19T15:07:38.228911+00:00",
+      "sha256": "01f93c5a22b0a8c2ee5875be69e1452f3d88eac28e354347a6a1ba2a5fdaabd5",
+      "kind": "evidence",
+      "baseline_sha": "74b1dd41e3de1e1f4c40551fe721f402d11bb027",
+      "candidate_targets": [
+        "scripts/unit-v8-participant-scoring-access.mjs",
+        "src/application/TournamentService.ts",
+        "src/pages/MatchPage.tsx"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_2b77c6a2dd2c819183ab53fe4da6af9a",
+      "handoff_id": "V8-PATCH-20261019-2211-p1-finished-score-correction-confirmation",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-2211_p1-finished-score-correction-confirmation_6acc4c6.md",
+      "created_at": "2026-10-19T14:11:42.102872+00:00",
+      "sha256": "7fe8f63bdce95b007b008e55968f3129d23efebb06e676310422e9ec05cb7768",
+      "kind": "evidence",
+      "baseline_sha": "6acc4c6505d3901a238b6aa9264ec27a00365eae",
+      "candidate_targets": [
+        "scripts/unit-v8-participant-scoring-access.mjs",
+        "src/application/TournamentService.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_ff3ef0333d3c81918f325c3dffc1e4ef",
+      "handoff_id": "V8-PATCH-20261019-2117-venue-search-auth-identity-contract",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-2117_venue-search-auth-identity-contract_6acc4c6.md",
+      "created_at": "2026-10-19T13:17:25.984253+00:00",
+      "sha256": "b601f160a0756160e511965913e2b8b431e7867de0b34d0a151479fc17a2d4cf",
+      "kind": "evidence",
+      "baseline_sha": "6acc4c6505d3901a238b6aa9264ec27a00365eae",
+      "candidate_targets": [
+        "api/venue-search.js",
+        "scripts/unit-v8-venue-search-auth-contract.mjs",
+        "scripts/unit-v8-venue-search-upstream-contract.mjs"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_e865f6d5dac0819195e766688a55557f",
+      "handoff_id": "V8-PATCH-20261019-2024-participant-point-polling-side-binding",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-2024_participant-point-polling-side-binding_6acc4c6.md",
+      "created_at": "2026-10-19T12:25:22.382845+00:00",
+      "sha256": "44d9a2324dd5b9124a77c72ae823017eabf21fe5515447d477028c03ab94bc45",
+      "kind": "evidence",
+      "baseline_sha": "6acc4c6505d3901a238b6aa9264ec27a00365eae",
+      "candidate_targets": [
+        "scripts/unit-v8-participant-match-point-entry.mjs",
+        "src/domain/PointQueueReconciliation.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_8fe036c91c1c8191a8665ac9eb23ad14",
+      "handoff_id": "V8-PATCH-20261019-1952-venue-reverse-auth-identity-contract",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-1952_venue-reverse-auth-identity-contract_6acc4c6.md",
+      "created_at": "2026-10-19T11:53:10.394606+00:00",
+      "sha256": "e42e965c86d132e64e6550e4749d47d2113469af3d437444619ad654f321e42d",
+      "kind": "evidence",
+      "baseline_sha": "6acc4c6505d3901a238b6aa9264ec27a00365eae",
+      "candidate_targets": [
+        "api/venue-reverse.js",
+        "scripts/unit-v8-venue-reverse-upstream-contract.mjs"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_707eed04542881918ab3b3afe54bb0e8",
+      "handoff_id": "V8-PATCH-20261019-1825-venue-poi-cross-city-coordinate-sanity",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-1825_venue-poi-cross-city-coordinate-sanity_6acc4c6.md",
+      "created_at": "2026-10-19T10:25:22.511225+00:00",
+      "sha256": "5448398281e356e51e071168297c0f138ca75b52ac8131e09831b6ce5ce38010",
+      "kind": "evidence",
+      "baseline_sha": "6acc4c6505d3901a238b6aa9264ec27a00365eae",
+      "candidate_targets": [
+        "api/venue-search.js",
+        "scripts/unit-v8-venue-search-upstream-contract.mjs"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_341ac58de3a481918528915c319b9189",
+      "handoff_id": "V8-PATCH-20261019-1718-venue-picker-reopen-original-label",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-1718_venue-picker-reopen-original-label_6acc4c6.md",
+      "created_at": "2026-10-19T09:18:30.523774+00:00",
+      "sha256": "a1a60699fd75ad049523141fd826f795f5cebb609d744c5b8b510be7b6afe64a",
+      "kind": "evidence",
+      "baseline_sha": "6acc4c6505d3901a238b6aa9264ec27a00365eae",
+      "candidate_targets": [
+        "scripts/unit-v8-venue-search-failure-state.mjs",
+        "src/components/VenueMapPicker.tsx"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_5b5c754da2ec81918057745bc7f02258",
+      "handoff_id": "V8-PATCH-20261019-1646-venue-technical-coordinates-hidden",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-1646_venue-technical-coordinates-hidden_6acc4c6.md",
+      "created_at": "2026-10-19T08:47:17.494618+00:00",
+      "sha256": "5c13b56886cca9dead4c2006b37fa0d18ee00c4858be2e58cb322db8c9a0f98b",
+      "kind": "evidence",
+      "baseline_sha": "6acc4c6505d3901a238b6aa9264ec27a00365eae",
+      "candidate_targets": [
+        "scripts/unit-v8-venue-city-boundary.mjs",
+        "scripts/unit-v8-venue-location-privacy.mjs",
+        "src/venue-v3.css"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_447ab15a66ac81919da33e7b1b4ad17f",
+      "handoff_id": "V8-PATCH-20261019-1529-venue-city-change-stale-selection-reset",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-1529_venue-city-change-stale-selection-reset_6acc4c6.md",
+      "created_at": "2026-10-19T07:30:04.520521+00:00",
+      "sha256": "ca49a9efc66effb9e7443d83b2778dd0b448b0bd2be1a922b9a8fcbf53aec26a",
+      "kind": "evidence",
+      "baseline_sha": "6acc4c6505d3901a238b6aa9264ec27a00365eae",
+      "candidate_targets": [
+        "scripts/unit-v8-venue-location-merge.mjs",
+        "src/domain/VenueLocationMerge.ts",
+        "src/pages/EventFormPage.tsx"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_d93af5119eec819198390f1605711944",
+      "handoff_id": "V8-PATCH-20261019-1428-participant-point-edge-receipt-validation",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-1428_participant-point-edge-receipt-validation_6acc4c6.md",
+      "created_at": "2026-10-19T06:28:40.508676+00:00",
+      "sha256": "6d7b7d050a4435a14f8ee4abf38630143791e368479cd0942fac7ddfd1c55941",
+      "kind": "evidence",
+      "baseline_sha": "6acc4c6505d3901a238b6aa9264ec27a00365eae",
+      "candidate_targets": [
+        "scripts/unit-v8-participant-point-edge-receipt.mjs",
+        "scripts/unit-v8-participant-scoring-eligibility-edge.mjs",
+        "src/domain/ParticipantPointReceipt.ts",
+        "supabase/functions/tournament-command/index.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_1e9531613e488191b8562838644667a9",
+      "handoff_id": "V8-PATCH-20261019-1317-platform-admin-event-cancel-edge-receipt-contract",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-1317_platform-admin-event-cancel-edge-receipt-contract_6acc4c6.md",
+      "created_at": "2026-10-19T05:18:21.700463+00:00",
+      "sha256": "1eef0e3ebbd09817b8c3f4a8c80933b577f37e64f4d55e83f7362e8479f91ab5",
+      "kind": "evidence",
+      "baseline_sha": "6acc4c6505d3901a238b6aa9264ec27a00365eae",
+      "candidate_targets": [
+        "scripts/unit-v8-platform-admin-event-cancel-edge.mjs",
+        "supabase/functions/platform-admin-event-cancel/index.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_cbfa29e20ee88191a2e39f988b5ce3e8",
+      "handoff_id": "V8-PATCH-20261019-1215-participant-organizer-send-account-route-stale-guard",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-1215_participant-organizer-send-account-route-stale-guard_6acc4c6.md",
+      "created_at": "2026-10-19T04:15:34.067529+00:00",
+      "sha256": "68c33563cc6d3aaa68f420127aa76b83681ed72c030eeb09988ec81453e27555",
+      "kind": "evidence",
+      "baseline_sha": "6acc4c6505d3901a238b6aa9264ec27a00365eae",
+      "candidate_targets": [
+        "package.json",
+        "scripts/unit-v8-participant-send-account-route-isolation.mjs",
+        "src/pages/MatchPage.tsx"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_9014b929ced481918cb34f7c8c393adf",
+      "handoff_id": "V8-PATCH-20261019-1138-participant-nickname-login-generation-guard",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-1138_participant-nickname-login-generation-guard_6acc4c6.md",
+      "created_at": "2026-10-19T03:38:08.954982+00:00",
+      "sha256": "b088eebf62f1da4703934095712bb7a927f9abb82b3d4d419160232386c7e93f",
+      "kind": "evidence",
+      "baseline_sha": "6acc4c6505d3901a238b6aa9264ec27a00365eae",
+      "candidate_targets": [
+        "scripts/unit-v8-nickname-login-account-isolation.mjs",
+        "scripts/unit-v8-participant-scoring-access.mjs",
+        "src/domain/NicknameLoginAttempt.ts",
+        "src/hooks/Auth.tsx"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_8269e092a0a48191ad8259f4cd9add7c",
+      "handoff_id": "V8-PATCH-20261019-1011-participant-auth-start-generation-guard",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-1011_participant-auth-start-generation-guard_6acc4c6.md",
+      "created_at": "2026-10-19T02:11:45.171267+00:00",
+      "sha256": "04c9a781bbacd80302585576af14bf1296b4c45e61d624cde724c248338ac464",
+      "kind": "evidence",
+      "baseline_sha": "6acc4c6505d3901a238b6aa9264ec27a00365eae",
+      "candidate_targets": [
+        "scripts/unit-v8-participant-point-route-isolation.mjs",
+        "src/hooks/Auth.tsx"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_82fc4b9334e081919768abbbf444275e",
+      "handoff_id": "V8-PATCH-20261019-0910-participant-query-account-cache-generation-guard",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-0910_participant-query-account-cache-generation-guard_6acc4c6.md",
+      "created_at": "2026-10-19T01:10:56.396026+00:00",
+      "sha256": "e74b8edc876b31e2bbbbb70f367b26e60f1d002d1f641000541e11ce280008ba",
+      "kind": "evidence",
+      "baseline_sha": "6acc4c6505d3901a238b6aa9264ec27a00365eae",
+      "candidate_targets": [
+        "scripts/unit-v8-participant-query-replace-race.mjs",
+        "src/hooks/useQuery.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_00652cc534288191b3d36a2536121562",
+      "handoff_id": "V8-PATCH-20261019-0839-participant-auth-account-generation-isolation",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-0839_participant-auth-account-generation-isolation_3c62694.md",
+      "created_at": "2026-10-19T00:39:52.214169+00:00",
+      "sha256": "a0855bb8b7cffe1c17109178a14a978e4b6eb95699b1a8293e8f448c1032300a",
+      "kind": "evidence",
+      "baseline_sha": "3c626949a00cbfc7b92806c2db486e4a6d6a0a14",
+      "candidate_targets": [
+        "scripts/unit-v8-participant-point-route-isolation.mjs",
+        "src/domain/AuthAccountGeneration.ts",
+        "src/hooks/Auth.tsx"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_dac3037785808191a9b6d6b1b05f7035",
+      "handoff_id": "V8-PATCH-20261019-0748-venue-city-municipality-province-consistency",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-0748_venue-city-municipality-province-consistency_3c62694.md",
+      "created_at": "2026-10-18T23:48:43.223622+00:00",
+      "sha256": "b31e5606d87dbc76a5a39f4013b8c6f012f639174b0059dc1ad6009e197af385",
+      "kind": "evidence",
+      "baseline_sha": "3c626949a00cbfc7b92806c2db486e4a6d6a0a14",
+      "candidate_targets": [
+        "api/venue-search.js",
+        "scripts/unit-v8-venue-search-upstream-contract.mjs"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_4b313e94dfd481919d382185c3b9a71e",
+      "handoff_id": "V8-PATCH-20261019-0643-participant-terminal-denial-over-optimistic-commit",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-0643_participant-terminal-denial-over-optimistic-commit_3c62694.md",
+      "created_at": "2026-10-18T22:43:14.189928+00:00",
+      "sha256": "9fba9bf420fc91f92583e434fa03c00499c71990e9b673dd1a072f53d9371bdd",
+      "kind": "evidence",
+      "baseline_sha": "3c626949a00cbfc7b92806c2db486e4a6d6a0a14",
+      "candidate_targets": [
+        "scripts/unit-v8-participant-scoring-access.mjs",
+        "src/domain/PointCommandConflict.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_cb0316266d9c8191bf69e3870bcc3f80",
+      "handoff_id": "V8-PATCH-20261019-0549-participant-query-replace-polling-race",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-0549_participant-query-replace-polling-race_3c62694.md",
+      "created_at": "2026-10-18T21:49:55.358006+00:00",
+      "sha256": "1053129c97ce45727c6d0c91be9a84121ace5b65bd519207d4da650aa0405e7e",
+      "kind": "evidence",
+      "baseline_sha": "3c626949a00cbfc7b92806c2db486e4a6d6a0a14",
+      "candidate_targets": [
+        "scripts/unit-query-polling-refresh.mjs",
+        "scripts/unit-v8-participant-query-replace-race.mjs",
+        "src/hooks/useQuery.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_123f1b5551388191b211c6fb5cca5d5c",
+      "handoff_id": "V8-PATCH-20261019-0356-venue-reverse-china-coordinate-guard",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-0356_venue-reverse-china-coordinate-guard_3c62694.md",
+      "created_at": "2026-10-18T19:57:00.758417+00:00",
+      "sha256": "5283561ff88ad69d8efbeeea7b545ae0559b35604d7e72bf163332265d8ee918",
+      "kind": "evidence",
+      "baseline_sha": "3c626949a00cbfc7b92806c2db486e4a6d6a0a14",
+      "candidate_targets": [
+        "api/venue-reverse.js",
+        "package.json",
+        "scripts/unit-v8-venue-reverse-upstream-contract.mjs"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_ed6a4a29be18819188e2de4c986c10eb",
+      "handoff_id": "V8-PATCH-20261019-0253-platform-admin-event-cancel-client-version-contract",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-0253_platform-admin-event-cancel-client-version-contract_3c62694.md",
+      "created_at": "2026-10-18T18:54:02.820377+00:00",
+      "sha256": "b5f748465e4cb8cf04391cd30ce01aaa1c1ad8336a108e179b59238e505c1bd8",
+      "kind": "evidence",
+      "baseline_sha": "3c626949a00cbfc7b92806c2db486e4a6d6a0a14",
+      "candidate_targets": [
+        "scripts/unit-v8-platform-admin-event-cancel-action.mjs",
+        "src/domain/PlatformAdminEventCancel.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_13d0ce3054908191a2c312fac339f9d6",
+      "handoff_id": "V8-PATCH-20261019-0238-platform-admin-event-cancel-replay-version-binding",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-0238_platform-admin-event-cancel-replay-version-binding_3c62694.md",
+      "created_at": "2026-10-18T18:38:54.022936+00:00",
+      "sha256": "42f4c1522fd4fc35f8fcf791f72b73d44b67f91f9f64989a2cb01b1fd713ce2f",
+      "kind": "evidence",
+      "baseline_sha": "3c626949a00cbfc7b92806c2db486e4a6d6a0a14",
+      "candidate_targets": [
+        "scripts/integration-v8-platform-admin-event-cancel.sh",
+        "supabase/migrations/20261019023500_v8_platform_admin_event_cancel_replay_version_binding.sql"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_ad69968b6fe88191a6eb418c13cae454",
+      "handoff_id": "V8-PATCH-20261019-0135-participant-polling-optimistic-point-dedup",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-0135_participant-polling-optimistic-point-dedup_3c62694.md",
+      "created_at": "2026-10-18T17:35:40.567311+00:00",
+      "sha256": "672ac3fe6510be3e588599c1f0215d5719ee3513f1ccb54bbf1e49490e72db3b",
+      "kind": "evidence",
+      "baseline_sha": "3c626949a00cbfc7b92806c2db486e4a6d6a0a14",
+      "candidate_targets": [
+        "scripts/unit-v8-participant-match-point-entry.mjs",
+        "src/domain/PointQueueReconciliation.ts",
+        "src/pages/MatchPage.tsx"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_6dea52c8bd64819180ed978bb2c13c66",
+      "handoff_id": "V8-PATCH-20261019-0035-participant-distinct-match-entries-db-integrity",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261019-0035_participant-distinct-match-entries-db-integrity_3c62694.md",
+      "created_at": "2026-10-18T16:37:48.179981+00:00",
+      "sha256": "80b22e8eccf1b279d0ade9ed440f699e29156f704c47b9bb50fb675ac8b75667",
+      "kind": "evidence",
+      "baseline_sha": "3c626949a00cbfc7b92806c2db486e4a6d6a0a14",
+      "candidate_targets": [
+        "package.json",
+        "scripts/integration-v8-participant-both-entries-confirmed.sh",
+        "supabase/migrations/20261019003500_v8_match_distinct_entries.sql"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_6a2bd22a8c808191bebefc702b658c4f",
+      "handoff_id": "V8-PATCH-20261018-2344-venue-chinese-reverse-source-isolation",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-2344_venue-chinese-reverse-source-isolation_3c62694.md",
+      "created_at": "2026-10-18T15:44:19.654947+00:00",
+      "sha256": "c12f0b28e429d55d425c708aa6b35bba0ff41ccf8f86ced3ed7071b442c9e89c",
+      "kind": "evidence",
+      "baseline_sha": "3c626949a00cbfc7b92806c2db486e4a6d6a0a14",
+      "candidate_targets": [
+        "scripts/unit-v8-venue-reverse-language-fallback.mjs",
+        "scripts/unit-venue-location.mjs",
+        "src/components/VenueMapPicker.tsx"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_3dc6f6993d44819188cde2b7d2193157",
+      "handoff_id": "V8-PATCH-20261018-2226-participant-opponent-entry-domain-scoring-gate",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-2226_participant-opponent-entry-domain-scoring-gate_3c62694.md",
+      "created_at": "2026-10-18T14:26:41.567887+00:00",
+      "sha256": "14120d0fb5754dbe3157a4b64bdaa928d545b6c366a497e477f3a6bf6860cd54",
+      "kind": "evidence",
+      "baseline_sha": "3c626949a00cbfc7b92806c2db486e4a6d6a0a14",
+      "candidate_targets": [
+        "scripts/unit-v8-participant-scoring-access.mjs",
+        "src/domain/MatchScoringAccess.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_4319cf40f88081919adb426d6cd40f19",
+      "handoff_id": "V8-PATCH-20261018-2113-platform-admin-photo-preview-signed-path-binding",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-2113_platform-admin-photo-preview-signed-path-binding_bbf8076.md",
+      "created_at": "2026-10-18T13:13:31.453724+00:00",
+      "sha256": "9ccc3ff0d23cf2f88984d9447b7e4a0669879cd53c9566ad425191f31c1c2f18",
+      "kind": "evidence",
+      "baseline_sha": "bbf80763e235ac368bda80741e7de2c92c830d2c",
+      "candidate_targets": [
+        "scripts/unit-v8-platform-admin-photo-preview-edge.mjs",
+        "supabase/functions/platform-admin-photo-preview/index.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_02f3b9d628ac8191bda5f4fcf8bc8a62",
+      "handoff_id": "V8-PATCH-20261018-2015-venue-poi-china-coordinate-contract",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-2015_venue-poi-china-coordinate-contract_bbf8076.md",
+      "created_at": "2026-10-18T12:15:16.615159+00:00",
+      "sha256": "129bd8f588c5f0f242aa32ca7c421d94a5e42fbfd0abed94fa5875c99af8fc21",
+      "kind": "evidence",
+      "baseline_sha": "bbf80763e235ac368bda80741e7de2c92c830d2c",
+      "candidate_targets": [
+        "api/venue-search.js",
+        "scripts/unit-v8-venue-search-upstream-contract.mjs"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_66a7c4f22d308191bb72187a5adbbf24",
+      "handoff_id": "V8-PATCH-20261018-1938-participant-point-version-int4-boundary",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-1938_participant-point-version-int4-boundary_bbf8076.md",
+      "created_at": "2026-10-18T11:38:46.748879+00:00",
+      "sha256": "094044b853e0c4fe26e4826ab0e6ac7e43996edaac7e70f611e89e41de5432f4",
+      "kind": "evidence",
+      "baseline_sha": "bbf80763e235ac368bda80741e7de2c92c830d2c",
+      "candidate_targets": [
+        "scripts/unit-v8-participant-final-point-replay.mjs",
+        "supabase/functions/tournament-command/index.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_00ac5d25e3e881918b93f3c6e6e4fe36",
+      "handoff_id": "V8-PATCH-20261018-1837-participant-opponent-entry-eligibility-edge",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-1837_participant-opponent-entry-eligibility-edge_bbf8076.md",
+      "created_at": "2026-10-18T10:37:18.432561+00:00",
+      "sha256": "5d747546c6c9c7d3cbefb1dfbe2313a32ca81fcdb109aaac5474b0f9b2264553",
+      "kind": "evidence",
+      "baseline_sha": "bbf80763e235ac368bda80741e7de2c92c830d2c",
+      "candidate_targets": [
+        "scripts/unit-v8-participant-scoring-eligibility-edge.mjs",
+        "supabase/functions/participant-scoring-eligibility/index.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_9db2c8dea6c081919e7e2dfef7c63005",
+      "handoff_id": "V8-PATCH-20261018-1730-platform-admin-event-cancel-version-boundary",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-1730_platform-admin-event-cancel-version-boundary_bbf8076.md",
+      "created_at": "2026-10-18T09:31:06.061448+00:00",
+      "sha256": "5ca2d05d686e1faa834c77e848de64465a6da4854e34334b8ae619bde085807c",
+      "kind": "evidence",
+      "baseline_sha": "bbf80763e235ac368bda80741e7de2c92c830d2c",
+      "candidate_targets": [
+        "scripts/unit-v8-platform-admin-event-cancel-edge.mjs",
+        "supabase/functions/platform-admin-event-cancel/index.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_8cee300a88048191a851340b6e05bb36",
+      "handoff_id": "V8-PATCH-20261018-1615-venue-saved-manual-pin-reconfirm-preserve-metadata",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-1615_venue-saved-manual-pin-reconfirm-preserve-metadata_bbf8076.md",
+      "created_at": "2026-10-18T08:16:02.305947+00:00",
+      "sha256": "5004a0e8a281d4d7163b028e3720781300cc3f37b08e7973c8777f85da9deea0",
+      "kind": "evidence",
+      "baseline_sha": "bbf80763e235ac368bda80741e7de2c92c830d2c",
+      "candidate_targets": [
+        "scripts/unit-v8-venue-location-merge.mjs",
+        "src/domain/VenueLocationMerge.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_fa5f1504cd288191a7cf441efa085780",
+      "handoff_id": "V8-PATCH-20261018-1525-participant-both-match-entries-confirmed-atomic-gate",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-1525_participant-both-match-entries-confirmed-atomic-gate_bbf8076.md",
+      "created_at": "2026-10-18T07:25:59.830292+00:00",
+      "sha256": "03978816de83f5fb99efbc18667124186b4fdf727f9099e06e21e1b516cb2222",
+      "kind": "evidence",
+      "baseline_sha": "bbf80763e235ac368bda80741e7de2c92c830d2c",
+      "candidate_targets": [
+        "scripts/integration-v8-participant-both-entries-confirmed.sh",
+        "scripts/integration-v8-participant-round-robin-point-commit.sh",
+        "supabase/migrations/20261018152500_v8_participant_both_entries_confirmed.sql"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_9014a380d4b08191a34aa6ac9ffc4bcc",
+      "handoff_id": "V8-PATCH-20261018-1403-participant-critical-unit-default-gate",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-1403_participant-critical-unit-default-gate_bbf8076.md",
+      "created_at": "2026-10-18T06:04:08.729129+00:00",
+      "sha256": "71bea071d1eb9e699dfad17ccfc6d1dd1b62339187210faf5380353eb5779ee7",
+      "kind": "evidence",
+      "baseline_sha": "bbf80763e235ac368bda80741e7de2c92c830d2c",
+      "candidate_targets": ["package.json"],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_85ae18947b4c8191962c2278041dc6ff",
+      "handoff_id": "V8-PATCH-20261018-1333-participant-concurrency-default-integration-gate",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-1333_participant-concurrency-default-integration-gate_bbf8076.md",
+      "created_at": "2026-10-18T05:33:40.077582+00:00",
+      "sha256": "0fd2aefe6eacc25f6dd40b785b2f768063f6060b049cc18d62285e6d1dd62eb4",
+      "kind": "evidence",
+      "baseline_sha": "bbf80763e235ac368bda80741e7de2c92c830d2c",
+      "candidate_targets": ["package.json"],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_fb070c192d088191bd14c936d431a046",
+      "handoff_id": "V8-PATCH-20261018-1159-participant-db-fixture-libpq-override-guard",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-1159_participant-db-fixture-libpq-override-guard_e789a55.md",
+      "created_at": "2026-10-18T03:59:35.187600+00:00",
+      "sha256": "7b5f13d93338d7074b7bc4bc1ceeedc5a3151062cff6b1f9e6694e7ea561f088",
+      "kind": "evidence",
+      "baseline_sha": "e789a556b3d991473d0202ca30062aea40b9ee94",
+      "candidate_targets": [
+        "scripts/integration-v8-participant-point-concurrency.sh",
+        "scripts/integration-v8-participant-round-robin-point-commit.sh"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_4f3e7a18ad7481918037c20569fc2994",
+      "handoff_id": "V8-PATCH-20261018-1111-venue-reverse-auth-timeout-classification",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-1111_venue-reverse-auth-timeout-classification_dd0a9c0.md",
+      "created_at": "2026-10-18T03:11:23.418873+00:00",
+      "sha256": "ae0e5410d4a3e47302d8950ad3f9b98a2b11d41d3e46a92c2f858de4def5c558",
+      "kind": "evidence",
+      "baseline_sha": "dd0a9c00c90e411491726607a3d1d3b07896fdb6",
+      "candidate_targets": [
+        "api/venue-reverse.js",
+        "scripts/unit-v8-venue-reverse-upstream-contract.mjs"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_18b58863463481918d0fda8c448b923c",
+      "handoff_id": "V8-PATCH-20261018-1011-participant-point-direct-local-db-guard",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-1011_participant-point-direct-local-db-guard_dd0a9c0.md",
+      "created_at": "2026-10-18T02:12:03.879476+00:00",
+      "sha256": "0ffcb250d16f7dd8279923e9d5197a67ac280edde6e4f52d7cac58452baf4d99",
+      "kind": "evidence",
+      "baseline_sha": "dd0a9c00c90e411491726607a3d1d3b07896fdb6",
+      "candidate_targets": [
+        "scripts/integration-v8-participant-round-robin-point-commit.sh"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_8781cf16965081918cf66ba5b00f6399",
+      "handoff_id": "V8-PATCH-20261018-0859-participant-finished-point-db-replay-integration",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-0859_participant-finished-point-db-replay-integration_dd0a9c0.md",
+      "created_at": "2026-10-18T01:00:04.275431+00:00",
+      "sha256": "df106be23e5837e2308321ca2d871d75e6dcbda42053344004208646215055b9",
+      "kind": "evidence",
+      "baseline_sha": "dd0a9c00c90e411491726607a3d1d3b07896fdb6",
+      "candidate_targets": [
+        "scripts/integration-v8-participant-round-robin-point-commit.sh"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_d05228d7a42c81918caadbadd4d7a6a9",
+      "handoff_id": "V8-PATCH-20261018-0838-platform-admin-venue-candidate-direct-local-db-guard",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-0838_platform-admin-venue-candidate-direct-local-db-guard_dd0a9c0.md",
+      "created_at": "2026-10-18T00:38:12.177638+00:00",
+      "sha256": "ff37ca3cfa4041bcb721fbe7c38f83a62aace28814b5262cc4c4240574fb8b80",
+      "kind": "evidence",
+      "baseline_sha": "dd0a9c00c90e411491726607a3d1d3b07896fdb6",
+      "candidate_targets": [
+        "scripts/integration-v8-platform-admin-event-venue-candidates.sh"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_254b0bd204008191a31154d40470e65b",
+      "handoff_id": "V8-PATCH-20261018-0729-participant-final-point-idempotent-replay",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-0729_participant-final-point-idempotent-replay_dd0a9c0.md",
+      "created_at": "2026-10-17T23:29:30.659128+00:00",
+      "sha256": "e3b5b8b8c5ed952bdbca6b2ced039cb06b0d0f1c7dbee5c21f64409c30971775",
+      "kind": "evidence",
+      "baseline_sha": "dd0a9c00c90e411491726607a3d1d3b07896fdb6",
+      "candidate_targets": [
+        "scripts/unit-v8-participant-final-point-replay.mjs",
+        "scripts/unit-v8-participant-scoring-eligibility-edge.mjs",
+        "supabase/functions/tournament-command/index.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_17b84af4318481919e2ccca3df2e4495",
+      "handoff_id": "V8-PATCH-20261018-0626-platform-admin-venue-candidates-default-integration-gate",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-0626_platform-admin-venue-candidates-default-integration-gate_dd0a9c0.md",
+      "created_at": "2026-10-17T22:26:48.727846+00:00",
+      "sha256": "a959aba03b4d7fc283348acbf552eca2cb006ff5235929c6943fea4597c805af",
+      "kind": "evidence",
+      "baseline_sha": "dd0a9c00c90e411491726607a3d1d3b07896fdb6",
+      "candidate_targets": [
+        "scripts/integration-v8-platform-admin-event-directory.sh"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_1970ceddbd8081918f0fdd500bf053e9",
+      "handoff_id": "V8-PATCH-20261018-0540-venue-reverse-poi-id-name-consistency",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-0540_venue-reverse-poi-id-name-consistency_dd0a9c0.md",
+      "created_at": "2026-10-17T21:44:52.492035+00:00",
+      "sha256": "3d4afbec4eaec1275b19983e36c4d5dd92b9df7242eb1fcbc1abb12abd420d26",
+      "kind": "evidence",
+      "baseline_sha": "dd0a9c00c90e411491726607a3d1d3b07896fdb6",
+      "candidate_targets": [
+        "scripts/unit-baidu-map-provider.mjs",
+        "src/utils/baiduMapProvider.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_69c4b5e3dc4c8191861cd207126cbcf5",
+      "handoff_id": "V8-PATCH-20261018-0441-venue-search-malformed-poi-records",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-0441_venue-search-malformed-poi-records_dd0a9c0.md",
+      "created_at": "2026-10-17T20:42:19.445250+00:00",
+      "sha256": "1f60b9fdf4e3f531705726857b5d4cb8249d54509be14d0780483d29f6a4212c",
+      "kind": "evidence",
+      "baseline_sha": "dd0a9c00c90e411491726607a3d1d3b07896fdb6",
+      "candidate_targets": [
+        "api/venue-search.js",
+        "scripts/unit-v8-venue-search-upstream-contract.mjs"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_716335628d848191a5893fa584b37f84",
+      "handoff_id": "V8-PATCH-20261018-0346-venue-map-inflight-search-selection-cancel",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-0346_venue-map-inflight-search-selection-cancel_dd0a9c0.md",
+      "created_at": "2026-10-17T19:47:45.524908+00:00",
+      "sha256": "491535b31201aedbd3cd20c4c671f4abaff1bf5dfdf641b5d304be2d03c81f90",
+      "kind": "evidence",
+      "baseline_sha": "dd0a9c00c90e411491726607a3d1d3b07896fdb6",
+      "candidate_targets": [
+        "scripts/unit-v8-venue-search-failure-state.mjs",
+        "src/components/VenueMapPicker.tsx"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_a2ddb1e146948191a5aba15a574a8e96",
+      "handoff_id": "V8-PATCH-20261018-0158-venue-tennis-query-relevance-guard",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-0158_venue-tennis-query-relevance-guard_dd0a9c0.md",
+      "created_at": "2026-10-17T17:58:46.707978+00:00",
+      "sha256": "03d627d3079b6e6bae3db5bff877292722f5526e04fd120807f5512efc044805",
+      "kind": "evidence",
+      "baseline_sha": "dd0a9c00c90e411491726607a3d1d3b07896fdb6",
+      "candidate_targets": [
+        "scripts/unit-v8-venue-search-failure-state.mjs",
+        "src/components/VenueMapPicker.tsx"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_b7f63a2bc2008191a672a98fb47c2490",
+      "handoff_id": "V8-PATCH-20261018-0136-platform-admin-keyset-default-unit-gate",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-0136_platform-admin-keyset-default-unit-gate_dd0a9c0.md",
+      "created_at": "2026-10-17T17:36:47.776184+00:00",
+      "sha256": "5fd126b88f3af73423e6a861723e5355cb61c517df38481e6a0520bdc3d2f41a",
+      "kind": "evidence",
+      "baseline_sha": "dd0a9c00c90e411491726607a3d1d3b07896fdb6",
+      "candidate_targets": ["package.json"],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_bdc80b076d808191a31e4f8ac13fc2b1",
+      "handoff_id": "V8-PATCH-20261018-0023-venue-existing-poi-reconfirm-preservation",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261018-0023_venue-existing-poi-reconfirm-preservation_dd0a9c0.md",
+      "created_at": "2026-10-17T16:23:14.315423+00:00",
+      "sha256": "8d1bd6bd46164b29bc088054d35bb55599d664846cdc6534f2894b3e68709fd7",
+      "kind": "evidence",
+      "baseline_sha": "dd0a9c00c90e411491726607a3d1d3b07896fdb6",
+      "candidate_targets": [
+        "scripts/unit-v8-venue-location-merge.mjs",
+        "src/domain/VenueLocationMerge.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_ea0a2dac4a348191a78e4205828a5d8e",
+      "handoff_id": "V8-PATCH-20261017-2352-participant-point-concurrent-opponents-integration",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261017-2352_participant-point-concurrent-opponents-integration_dd0a9c0.md",
+      "created_at": "2026-10-17T15:52:51.258634+00:00",
+      "sha256": "bb5736e86051e400afd5726cf9ee63911a03c7608db3a56058128ad30a22a93b",
+      "kind": "evidence",
+      "baseline_sha": "dd0a9c00c90e411491726607a3d1d3b07896fdb6",
+      "candidate_targets": [
+        "scripts/integration-v8-participant-point-concurrency.sh",
+        "scripts/integration-v8-participant-round-robin-point-commit.sh"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_0eafbc067bc48191a6c686fe13b57907",
+      "handoff_id": "V8-PATCH-20261017-2202-participant-scoring-default-unit-gate",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261017-2202_participant-scoring-default-unit-gate_4b93b9b.md",
+      "created_at": "2026-10-17T14:02:21.039017+00:00",
+      "sha256": "6937393bd5a27c3aa92b9355d7cbaf862c0bbed3bde4e92007cb77c25a3c58bc",
+      "kind": "evidence",
+      "baseline_sha": "4b93b9b74aaeac4821b07eac3088691f63ea8e08",
+      "candidate_targets": ["scripts/unit-v8-participant-scoring-access.mjs"],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_d4f22875b0048191ba030ded7534a5a9",
+      "handoff_id": "V8-PATCH-20261017-2100-venue-baidu-v2-gcj02-coordinate-contract",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261017-2100_venue-baidu-v2-gcj02-coordinate-contract_a96e25c.md",
+      "created_at": "2026-10-17T13:00:25.000860+00:00",
+      "sha256": "069c85dd9c57cd292d21e612c856b76b0e6f8598537c32979752108e85e553ab",
+      "kind": "evidence",
+      "baseline_sha": "a96e25c1fd84a99ea62d7df1eb70180efdd4f6b0",
+      "candidate_targets": [
+        "api/venue-search.js",
+        "scripts/unit-baidu-map-provider.mjs",
+        "scripts/unit-v8-venue-search-upstream-contract.mjs",
+        "src/utils/baiduMapProvider.ts"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    },
+    {
+      "source_library_id": "libfile_2a2da91a2e208191a326920ff12450fa",
+      "handoff_id": "V8-PATCH-20261017-1424-venue-selection-metadata-consistency",
+      "source_path": "/球搭子/V8/handoffs/consumed/20261017-1424_venue-selection-metadata-consistency_a96e25c.md",
+      "created_at": "2026-10-17T06:25:01.661841+00:00",
+      "sha256": "ca9b4e9dd83b17f016662ddbb3e359a9d9984d8818725bcb0457275bb3fc20e3",
+      "kind": "evidence",
+      "baseline_sha": "a96e25c1fd84a99ea62d7df1eb70180efdd4f6b0",
+      "candidate_targets": [
+        "scripts/unit-v8-venue-location-merge.mjs",
+        "scripts/unit-venue-location.mjs",
+        "src/domain/VenueLocationMerge.ts",
+        "src/pages/EventFormPage.tsx"
+      ],
+      "already_archived": true,
+      "requires_new_user_approval": false,
+      "disposition": "PREVIOUSLY_ARCHIVED_NOT_REAPPLIED",
+      "reason": "Retain historical consumption record; existing repository history and 20261025 ledger are evidence, not a new live verification.",
+      "repository_targets": ["docs/V8_HANDOFF_RECONCILIATION_20261025.json"],
+      "code_applied_this_round": false
+    }
+  ]
+}

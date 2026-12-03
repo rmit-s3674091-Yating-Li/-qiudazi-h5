@@ -1,0 +1,48 @@
+{
+  "handoff": {
+    "library_path": "/球搭子/V8/handoffs/V8-WP01-03-d3f889c0534c.zip",
+    "library_file_id": "libfile_aff00dc8cfb481918195c45d34ff63e3",
+    "patch_sha256": "d3f889c0534c35e110b724aa1deab517d8cca6c28db3ca2b087cdadc803f7fb2",
+    "baseline_head": "a5c7f58a4a5190d7a718e89bb38a0be1aff88aef",
+    "status": "CODE_INTEGRATED_AND_VERIFIED"
+  },
+  "implementation": {
+    "commit": "72472e8617d22a0e9396740a7a0521a3cfb81e42",
+    "targets": [
+      "src/utils/venueSheetState.ts",
+      "scripts/unit-v8-venue-sheet-state.mjs",
+      "src/components/VenueMapPicker.tsx",
+      "src/venue-v3.css",
+      "scripts/unit-v8-venue-picker-sheet-ui.mjs"
+    ],
+    "behavior": [
+      "Three sheet states: collapsed 25%, half 50%, expanded 90%.",
+      "Pointer/touch handle drag updates state and invalidates the Leaflet map size.",
+      "Scrollable sheet body and fixed primary confirm action preserve address and coordinate gates.",
+      "Suggested address, original address and coordinate-only actions retain separate semantics."
+    ]
+  },
+  "verification": {
+    "handoff_tests": "39/39 PASS",
+    "sheet_ui_contract": "PASS",
+    "typescript_strict": "PASS",
+    "prettier_3_6_2": "PASS",
+    "unit_tests": "PASS",
+    "h5_build": "PASS",
+    "github_ci": "PASS",
+    "browser_preview": {
+      "status": "PASS",
+      "osm_search": ["北京 奥森", "北京 绿心公园"],
+      "sheet_gestures": ["half", "expanded", "collapsed"],
+      "selection_and_fill": "PASS",
+      "drag_reverse_geocode": "PASS",
+      "wechat_real_device": "NOT_VERIFIED"
+    }
+  },
+  "preview": {
+    "url": "https://qiudazi-h5-lbtpjefpj-graceharuka233-6548.vercel.app",
+    "deployment_id": "dpl_7AAz1cKybK8wpFD97naiHGf1RKMk",
+    "sha": "72472e8617d22a0e9396740a7a0521a3cfb81e42"
+  },
+  "created_at": "2026-12-03"
+}
