@@ -77,6 +77,7 @@ async function check({ english, reverseResult, expectedSuggestion }) {
     setReverseAddressSuggestion: (address) => {
       suggestion = address;
     },
+    setReversePlaceSuggestion: () => {},
     setPlace: (place) => {
       selected = typeof place === "function" ? place(null) : place;
     },
@@ -154,6 +155,7 @@ for (const english of [false, true]) {
     setReverseAddressSuggestion: (value) => {
       suggestion = value;
     },
+    setReversePlaceSuggestion: () => {},
     setPlace: () => {
       selected = "called";
     },

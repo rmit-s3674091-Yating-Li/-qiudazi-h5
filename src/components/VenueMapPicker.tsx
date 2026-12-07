@@ -65,6 +65,9 @@ type PickedPlace = Pick<
   VenuePlace,
   "name" | "address" | "provider" | "placeId"
 >;
+type ReverseSuggestion = PickedPlace & {
+  isVenueName: boolean;
+};
 function normalizeText(value: string) {
   return value.replace(/[\s·•・()（）\-_/]/g, "").toLowerCase();
 }
@@ -220,6 +223,8 @@ export function VenueMapPicker({
     [manualAddress, setManualAddress] = useState(initialAddress || ""),
     [addressNeedsConfirmation, setAddressNeedsConfirmation] = useState(false),
     [reverseAddressSuggestion, setReverseAddressSuggestion] = useState(""),
+    [reversePlaceSuggestion, setReversePlaceSuggestion] =
+      useState<ReverseSuggestion | null>(null),
     [resolving, setResolving] = useState(false),
     [cityFallback, setCityFallback] = useState(false),
     [error, setError] = useState("");
@@ -239,6 +244,7 @@ export function VenueMapPicker({
     setResults([]);
     setSearchCompleted(false);
     setSearchOpen(false);
+    setReversePlaceSuggestion(null);
     if (lookupTimer.current !== null) {
       window.clearTimeout(lookupTimer.current);
       lookupTimer.current = null;
@@ -288,6 +294,7 @@ export function VenueMapPicker({
       // Direct POI search must not wait for a city-boundary lookup.
       // City membership is unverified until the user checks the suggestion.
       const cityBoundsUnavailable = !!initialCity?.trim();
+      void cityBoundsUnavailable;
       if (seq !== searchSeq.current) return;
       // Beijing's demo search resolves this colloquial query to gates rather
       // than the park. Expand the query, never the returned place identity.
@@ -329,12 +336,6 @@ export function VenueMapPicker({
             : found.length
               ? "部分地点搜索服务异常，请核对候选地点的名称与地址。"
               : "地点搜索服务异常，无法确认是否有匹配地点；可拖动地图或返回手填比赛场馆。",
-        );
-      } else if (cityBoundsUnavailable) {
-        setError(
-          en
-            ? "City boundaries could not be verified. Check that any suggested venue is in the selected city."
-            : "暂时无法核实城市边界，请确认候选地点确实位于所选城市。",
         );
       }
     } catch {
@@ -378,7 +379,28 @@ export function VenueMapPicker({
           );
         } catch {}
         if (seq !== lookupSeq.current) return;
+        const foundName = found?.name?.trim() || "";
+        const isVenueName =
+          !!foundName &&
+          !/(道路|路|街|巷|号|区|县|市|省)$/u.test(foundName) &&
+          !/(highway|road|street|county|district|province|city)/i.test(
+            foundName,
+          ) &&
+          /\b(sport|leisure|amenity|tourism|shop|building)\b/i.test(
+            `${(found as VenuePlace & { osmKey?: string }).osmKey || ""} ${(found as VenuePlace & { osmValue?: string }).osmValue || ""}`,
+          );
         setReverseAddressSuggestion(found?.address || "");
+        setReversePlaceSuggestion(
+          found?.address
+            ? {
+                name: isVenueName ? foundName : "",
+                address: found.address,
+                provider: found.provider,
+                placeId: found.placeId,
+                isVenueName,
+              }
+            : null,
+        );
       })().finally(() => {
         if (seq === lookupSeq.current) setResolving(false);
       });
@@ -413,6 +435,7 @@ export function VenueMapPicker({
           setPosition(next);
           setAddressNeedsConfirmation(true);
           setReverseAddressSuggestion("");
+          setReversePlaceSuggestion(null);
           setCityFallback(false);
           // A moved pin invalidates POI identity, not user-entered venue details.
           setPlace((current) => ({
@@ -472,6 +495,7 @@ export function VenueMapPicker({
         setPosition(next);
         setAddressNeedsConfirmation(true);
         setReverseAddressSuggestion("");
+        setReversePlaceSuggestion(null);
         setPlace((current) => ({
           name: current?.name || initialVenueName || "",
           address: "",
@@ -517,15 +541,17 @@ export function VenueMapPicker({
         ? en
           ? "Looking up a readable nearby address."
           : "正在获取附近可读地址。"
-        : place?.address ||
-          (originalSelection ? initialAddress : "") ||
-          (position
-            ? en
-              ? "Address lookup is unavailable. You can still confirm this location."
-              : "暂时无法识别这里的地址，你仍可以确认该位置。"
-            : en
-              ? "Search by venue name or address; you can also drag the map directly."
-              : "可按场馆名称或地址搜索，也可以直接拖动地图。"),
+        : addressNeedsConfirmation && reversePlaceSuggestion?.address
+          ? reversePlaceSuggestion.address
+          : place?.address ||
+            (originalSelection ? initialAddress : "") ||
+            (position
+              ? en
+                ? "No readable address was found yet. You can keep the original details or use coordinates only."
+                : "暂未识别到可用地址，可保留原信息或仅使用坐标。"
+              : en
+                ? "Search by venue name or address; you can also drag the map directly."
+                : "可按场馆名称或地址搜索，也可以直接拖动地图。"),
     canConfirm =
       !!position && !cityFallback && !searchOpen && !addressNeedsConfirmation,
     noResultsCopy = en
@@ -602,8 +628,13 @@ export function VenueMapPicker({
           <button
             type="button"
             className="venue-map-locate icon-button"
+            data-control="venue-picker-current"
             onClick={locate}
-            aria-label={en ? "My location" : "定位到我"}
+            aria-label={
+              en
+                ? "My location (Use current location)"
+                : "定位到我（使用当前位置）"
+            }
           >
             ◎
           </button>
@@ -644,6 +675,7 @@ export function VenueMapPicker({
                   setError("");
                   setResults([]);
                   setSearchCompleted(false);
+                  setReversePlaceSuggestion(null);
                   setSearching(false);
                   setSearchOpen(value.trim().length >= 2);
                 }}
@@ -667,13 +699,6 @@ export function VenueMapPicker({
                     : "搜索"}
               </button>
             </form>
-            <button
-              type="button"
-              className="secondary full venue-picker-current"
-              onClick={locate}
-            >
-              {en ? "Use current location" : "使用当前位置"}
-            </button>
             {searchOpen && (
               <div className="venue-picker-results">
                 <div className="venue-picker-results-meta">
@@ -706,20 +731,28 @@ export function VenueMapPicker({
               </div>
             )}
             {!searchOpen && (
-              <div
-                className={`venue-map-selection${position ? " is-selected" : ""}`}
+              <section
+                className="venue-picker-selection-section"
                 aria-live="polite"
               >
-                <div className="venue-picker-selected-row">
-                  <span className="venue-picker-radio" aria-hidden="true">
-                    {position ? "✓" : "⌖"}
-                  </span>
-                  <div>
-                    <strong>{selectedName}</strong>
-                    <p className="muted small">{selectedAddress}</p>
+                <div className="venue-picker-section-heading">
+                  <strong>{en ? "Selected position" : "当前选中位置"}</strong>
+                  <span aria-hidden="true">⌖</span>
+                </div>
+                <div
+                  className={`venue-map-selection${position ? " is-selected" : ""}`}
+                >
+                  <div className="venue-picker-selected-row">
+                    <span className="venue-picker-radio" aria-hidden="true">
+                      {position ? "✓" : "⌖"}
+                    </span>
+                    <div>
+                      <strong>{selectedName}</strong>
+                      <p className="muted small">{selectedAddress}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </section>
             )}
             {searchOpen && !searching && (
               <button
@@ -732,30 +765,138 @@ export function VenueMapPicker({
                   : "使用手填信息 / 地图选点"}
               </button>
             )}
-            <div className="venue-picker-manual-fields">
-              <label htmlFor="venue-picker-manual-name">
-                {en ? "Venue name" : "场馆名称"}
-              </label>
-              <input
-                id="venue-picker-manual-name"
-                value={manualName}
-                onChange={(e) => setManualName(e.target.value)}
-                placeholder={en ? "Enter venue name" : "手动输入场馆名称"}
-              />
-              <label htmlFor="venue-picker-manual-address">
-                {en ? "Address" : "地址"}
-              </label>
-              <input
-                id="venue-picker-manual-address"
-                value={manualAddress}
-                onChange={(e) => {
-                  setManualAddress(e.target.value);
-                  setAddressNeedsConfirmation(false);
-                }}
-                placeholder={en ? "Enter address" : "手动输入地址"}
-              />
-            </div>
             {addressNeedsConfirmation && (
+              <section
+                className="venue-picker-suggestion venue-picker-suggested-address"
+                aria-live="polite"
+              >
+                <div className="venue-picker-section-heading">
+                  <strong>
+                    {en ? "Nearby place found" : "附近识别到更匹配的地点"}
+                  </strong>
+                  <span aria-hidden="true">⌖</span>
+                </div>
+                {reversePlaceSuggestion?.address ? (
+                  <div className="venue-picker-suggestion-card">
+                    <strong>
+                      {reversePlaceSuggestion.isVenueName
+                        ? reversePlaceSuggestion.name
+                        : en
+                          ? "Readable address"
+                          : "可用地址"}
+                    </strong>
+                    <span>{reversePlaceSuggestion.address}</span>
+                  </div>
+                ) : (
+                  <p className="muted small">
+                    {en
+                      ? "No matching place was found at this position."
+                      : "这里暂未识别到可用地点。"}
+                  </p>
+                )}
+                {reversePlaceSuggestion?.address && (
+                  <div className="venue-picker-suggestion-actions">
+                    <button
+                      type="button"
+                      className="venue-picker-primary-action"
+                      onClick={() => {
+                        const suggestion = reversePlaceSuggestion;
+                        if (suggestion.isVenueName && suggestion.name) {
+                          setManualName(suggestion.name);
+                          setPlace(suggestion);
+                        } else {
+                          setPlace((current) => ({
+                            name: current?.name || manualName.trim(),
+                            address: suggestion.address,
+                            provider: "manual_pin",
+                            placeId: null,
+                          }));
+                        }
+                        setManualAddress(suggestion.address);
+                        setAddressNeedsConfirmation(false);
+                        setReverseAddressSuggestion("");
+                        setReversePlaceSuggestion(null);
+                      }}
+                    >
+                      {en ? "Use this place" : "使用此地点"}
+                      <span>
+                        {en
+                          ? "Sync venue name and address"
+                          : "同步更新场馆名称和地址"}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      className="venue-picker-secondary-action"
+                      onClick={() => {
+                        if (!reversePlaceSuggestion) return;
+                        setManualAddress(reversePlaceSuggestion.address);
+                        setPlace((current) => ({
+                          name: current?.name || manualName.trim(),
+                          address: reversePlaceSuggestion.address,
+                          provider: "manual_pin",
+                          placeId: null,
+                        }));
+                        setAddressNeedsConfirmation(false);
+                        setReverseAddressSuggestion("");
+                        setReversePlaceSuggestion(null);
+                      }}
+                    >
+                      {en ? "Update address only" : "仅更新地址"}
+                      <span>
+                        {en ? "Keep current venue name" : "保留当前场馆名称"}
+                      </span>
+                    </button>
+                  </div>
+                )}
+              </section>
+            )}
+            <section className="venue-picker-manual-section">
+              <div className="venue-picker-section-heading">
+                <strong>
+                  {en ? "Venue details to save" : "待保存的场馆信息"}
+                </strong>
+                <span aria-hidden="true">✎</span>
+              </div>
+              <div className="venue-picker-manual-fields">
+                <label htmlFor="venue-picker-manual-name">
+                  {en ? "Venue name" : "场馆名称"}
+                </label>
+                <input
+                  id="venue-picker-manual-name"
+                  value={manualName}
+                  onChange={(e) => {
+                    setManualName(e.target.value);
+                    setPlace((current) =>
+                      current?.placeId
+                        ? { ...current, provider: "manual_pin", placeId: null }
+                        : current,
+                    );
+                  }}
+                  placeholder={en ? "Enter venue name" : "手动输入场馆名称"}
+                />
+                <label htmlFor="venue-picker-manual-address">
+                  {en ? "Address" : "地址"}
+                </label>
+                <input
+                  id="venue-picker-manual-address"
+                  value={manualAddress}
+                  onChange={(e) => {
+                    setManualAddress(e.target.value);
+                    setAddressNeedsConfirmation(false);
+                    setReverseAddressSuggestion("");
+                    setReversePlaceSuggestion(null);
+                    setPlace((current) =>
+                      current?.placeId
+                        ? { ...current, provider: "manual_pin", placeId: null }
+                        : current,
+                    );
+                  }}
+                  placeholder={en ? "Enter address" : "手动输入地址"}
+                />
+              </div>
+            </section>
+            {addressNeedsConfirmation && !reversePlaceSuggestion?.address && (
               <div className="notice">
                 <p>
                   {en
@@ -780,19 +921,6 @@ export function VenueMapPicker({
                   {en ? "Use coordinates only" : "仅使用坐标"}
                 </button>
               </div>
-            )}
-            {reverseAddressSuggestion && (
-              <button
-                type="button"
-                className="secondary full venue-picker-suggested-address"
-                onClick={() => {
-                  setManualAddress(reverseAddressSuggestion);
-                  setAddressNeedsConfirmation(false);
-                }}
-              >
-                {en ? "Use suggested address: " : "使用建议地址："}
-                {reverseAddressSuggestion}
-              </button>
             )}
             {error && <p className="error-text">{error}</p>}
             {!position && (

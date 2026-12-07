@@ -17,7 +17,7 @@ const invalidation = page.slice(
   page.indexOf("  function applyPlace("),
 );
 const { outputText, diagnostics } = ts.transpileModule(
-  `function factory(ctx){const {reversePhotonPlace,en,lookupTimer,lookupSeq,window,setResolving,setReverseAddressSuggestion,searchSeq,setSearching,setResults,setSearchCompleted,setSearchOpen}=ctx;${actual}${invalidation}return {resolveReadablePlace,invalidateReverseLookup};}`,
+  `function factory(ctx){const {reversePhotonPlace,en,lookupTimer,lookupSeq,window,setResolving,setReverseAddressSuggestion,setReversePlaceSuggestion,searchSeq,setSearching,setResults,setSearchCompleted,setSearchOpen}=ctx;${actual}${invalidation}return {resolveReadablePlace,invalidateReverseLookup};}`,
   {
     compilerOptions: { target: ts.ScriptTarget.ES2022 },
     reportDiagnostics: true,
@@ -69,6 +69,7 @@ function setup(request, en = false) {
       ),
     setResolving: (v) => (state.resolving = v),
     setReverseAddressSuggestion: (v) => (state.suggestion = v),
+    setReversePlaceSuggestion: (v) => (state.placeSuggestion = v),
     setSearching() {},
     setResults() {},
     setSearchCompleted() {},
