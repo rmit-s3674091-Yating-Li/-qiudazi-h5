@@ -1,0 +1,45 @@
+{
+  "receipt_type": "v8_venue_picker_ui_acceptance",
+  "recorded_at": "2026-12-07",
+  "branch": "feature/v8-confirmed-20261011",
+  "code_commit": "14b40828f0244bbe453df162917049a616867915",
+  "preview": {
+    "url": "https://qiudazi-h5-lc1ox122q-graceharuka233-6548.vercel.app",
+    "deployment_id": "dpl_BJaHgqPFZ24p2FEP8g1KZCXmbBFL",
+    "build_meta_sha": "14b40828f0244bbe453df162917049a616867915",
+    "ready": true
+  },
+  "user_real_device_prior_pass": [
+    "北京场馆搜索",
+    "上海旗忠网球中心搜索",
+    "底部面板伸缩及滑动",
+    "地图拖动",
+    "逆地址解析",
+    "场馆地址回填"
+  ],
+  "changes": [
+    "场馆选择信息层级与当前选中位置卡片",
+    "可信逆向地点建议及使用此地点/仅更新地址语义",
+    "成功地址不再显示失败提示",
+    "浮动定位按钮及固定确认区视觉契约"
+  ],
+  "automation": {
+    "unit": "PASS",
+    "typescript": "PASS",
+    "prettier_3_6_2": "PASS",
+    "h5_build": "PASS"
+  },
+  "browser_preview": {
+    "status": "PASS",
+    "viewport": "narrow mobile-like browser viewport",
+    "verified": [
+      "Photon 绿心公园自动检索返回城市绿心森林公园",
+      "候选选择回填名称、地址、坐标并显示当前选中位置",
+      "待保存的场馆信息区可见",
+      "确认场馆固定在面板底部",
+      "地图右侧浮动定位控件可见"
+    ]
+  },
+  "real_device_current": "NOT_VERIFIED",
+  "notes": "本回执不把浏览器验证或既有真机证据等同于本轮新真机验收。"
+}
