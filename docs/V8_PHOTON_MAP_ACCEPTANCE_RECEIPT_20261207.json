@@ -25,21 +25,80 @@
   "live_api": {
     "status": "PASS_WITH_RELEVANCE_NOTES",
     "positive": [
-      {"query":"城市绿心森林公园","city":"北京","http":200,"name":"城市绿心森林公园","osm_type":"W","osm_id":779532223,"longitude":116.7203163,"latitude":39.871804},
-      {"query":"奥森 北京","city":"北京","http":200,"name":"奥林匹克森林公园","osm_type":"W","osm_id":33616744,"longitude":116.3849388,"latitude":40.0207203},
-      {"query":"朝阳公园网球中心","city":"北京","http":200,"name":"朝阳公园网球中心","longitude":116.4788006,"latitude":39.9367921},
-      {"query":"国家网球中心","city":"北京","http":200,"name":"国家网球中心","longitude":116.3721905,"latitude":40.0190144},
-      {"query":"天河体育中心","city":"广州","http":200,"name":"Tianhe Sports Centre","longitude":113.3196092,"latitude":23.1401287},
-      {"query":"绿心公园","city":"北京","http":200,"note":"raw query returns park gates; page expands this colloquial query to 城市绿心森林公园"}
+      {
+        "query": "城市绿心森林公园",
+        "city": "北京",
+        "http": 200,
+        "name": "城市绿心森林公园",
+        "osm_type": "W",
+        "osm_id": 779532223,
+        "longitude": 116.7203163,
+        "latitude": 39.871804
+      },
+      {
+        "query": "奥森 北京",
+        "city": "北京",
+        "http": 200,
+        "name": "奥林匹克森林公园",
+        "osm_type": "W",
+        "osm_id": 33616744,
+        "longitude": 116.3849388,
+        "latitude": 40.0207203
+      },
+      {
+        "query": "朝阳公园网球中心",
+        "city": "北京",
+        "http": 200,
+        "name": "朝阳公园网球中心",
+        "longitude": 116.4788006,
+        "latitude": 39.9367921
+      },
+      {
+        "query": "国家网球中心",
+        "city": "北京",
+        "http": 200,
+        "name": "国家网球中心",
+        "longitude": 116.3721905,
+        "latitude": 40.0190144
+      },
+      {
+        "query": "天河体育中心",
+        "city": "广州",
+        "http": 200,
+        "name": "Tianhe Sports Centre",
+        "longitude": 113.3196092,
+        "latitude": 23.1401287
+      },
+      {
+        "query": "绿心公园",
+        "city": "北京",
+        "http": 200,
+        "note": "raw query returns park gates; page expands this colloquial query to 城市绿心森林公园"
+      }
     ],
     "empty": [
-      {"query":"不存在的球场XYZ-20261207","city":"北京","http":200,"candidate_count":0}
+      {
+        "query": "不存在的球场XYZ-20261207",
+        "city": "北京",
+        "http": 200,
+        "candidate_count": 0
+      }
     ],
     "not_passed": [
-      {"query":"上海旗忠网球中心","city":"上海","http":200,"candidate_count":0,"reason":"Photon returned no candidate; no hardcoded fallback"}
+      {
+        "query": "上海旗忠网球中心",
+        "city": "上海",
+        "http": 200,
+        "candidate_count": 0,
+        "reason": "Photon returned no candidate; no hardcoded fallback"
+      }
     ]
   },
   "browser": "NOT_TESTED_BEFORE_PREVIEW_DEPLOYMENT",
   "real_device": "NOT_VERIFIED",
-  "security": {"production_changed": false,"main_merged": false,"baidu_reintroduced": false}
+  "security": {
+    "production_changed": false,
+    "main_merged": false,
+    "baidu_reintroduced": false
+  }
 }
