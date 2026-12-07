@@ -2,7 +2,7 @@
   "receipt_type": "v8_photon_map_acceptance",
   "recorded_at": "2026-12-07",
   "branch": "feature/v8-confirmed-20261011",
-  "code_commit": "a25b182b95935e8b981d1724b32382e49b5452a5",
+  "code_commit": "eb9ff7ea109c5b318939592d11101313a4349e54",
   "handoff": {
     "library_file_id": "libfile_d271239d5588819189584c45799d2999",
     "sha256": "9d21809d4ab3ecd659a0dd94b1a488e998b4af320629ea42178212023b30d703",
@@ -94,7 +94,17 @@
       }
     ]
   },
-  "browser": "NOT_TESTED_BEFORE_PREVIEW_DEPLOYMENT",
+  "browser": {
+    "status": "VERIFIED",
+    "preview_url": "https://qiudazi-h5-5cymc6syv-graceharuka233-6548.vercel.app",
+    "deployment_id": "dpl_U87oZ2NXhXQsxgsNBFN9iwb1h5Tt",
+    "build_meta_sha": "eb9ff7ea109c5b318939592d11101313a4349e54",
+    "scenarios": [
+      "prefilled 绿心公园 auto-search returned 城市绿心森林公园",
+      "candidate selection and confirmation backfilled venue name and address",
+      "manual 奥森 search returned 奥林匹克森林公园 and backfilled the event form"
+    ]
+  },
   "real_device": "NOT_VERIFIED",
   "security": {
     "production_changed": false,
