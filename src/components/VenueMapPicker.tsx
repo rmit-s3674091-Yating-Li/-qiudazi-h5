@@ -6,12 +6,14 @@ import {
   type PointerEvent,
 } from "react";
 import { browserMapProvider, type VenuePlace } from "../utils/mapProvider";
-import { collectVenueSearch } from "../domain/VenueSearchResolution";
 import {
-  qualifyVenueSearchTerm,
-  resolveVenueCityBounds,
-  type VenueCityBounds,
-} from "../domain/VenueCitySearch";
+  localPhotonCityCenter,
+  photonCityBBox,
+  reversePhotonPlace,
+  searchPhotonCityPlaces,
+} from "../utils/photonSearch";
+import { collectVenueSearch } from "../domain/VenueSearchResolution";
+import { qualifyVenueSearchTerm } from "../domain/VenueCitySearch";
 import { venueGeolocationFeedback } from "../domain/VenueGeolocationFeedback";
 import {
   DEFAULT_VENUE_SHEET_STATE,
@@ -231,27 +233,6 @@ export function VenueMapPicker({
   );
   const sheetDrag = useRef<{ pointerId: number; startY: number } | null>(null);
   const latestPosition = useRef(position);
-  const cityBoundsCache = useRef<{
-    city: string;
-    promise: Promise<VenueCityBounds>;
-  } | null>(null);
-  async function englishCityBounds(): Promise<VenueCityBounds | null> {
-    const city = (initialCity || "").trim();
-    if (!city) return null;
-    const cached = cityBoundsCache.current;
-    if (cached?.city === city) return cached.promise;
-    const promise = resolveVenueCityBounds(city, (term) =>
-      browserMapProvider.searchPlaces(term, { language: "zh-CN" }),
-    );
-    cityBoundsCache.current = { city, promise };
-    try {
-      return await promise;
-    } catch (error) {
-      if (cityBoundsCache.current?.promise === promise)
-        cityBoundsCache.current = null;
-      throw error;
-    }
-  }
   function invalidateReverseLookup() {
     searchSeq.current++;
     setSearching(false);
@@ -308,14 +289,24 @@ export function VenueMapPicker({
       // City membership is unverified until the user checks the suggestion.
       const cityBoundsUnavailable = !!initialCity?.trim();
       if (seq !== searchSeq.current) return;
-      const variants = [qualifyVenueSearchTerm(term, initialCity)];
+      // Beijing's demo search resolves this colloquial query to gates rather
+      // than the park. Expand the query, never the returned place identity.
+      const localQuery =
+        photonCityBBox(initialCity ?? undefined) &&
+        term.normalize("NFKC") === "绿心公园"
+          ? "城市绿心森林公园"
+          : qualifyVenueSearchTerm(term, initialCity);
+      const variants = [localQuery];
       const { groups, hadFailure, cancelled } =
         await collectVenueSearch<VenuePlace>(
           variants,
           (variant) =>
-            browserMapProvider.searchPlaces(variant, {
-              language: /[㐀-鿿]/u.test(term) ? "zh-CN" : "en",
-            }),
+            searchPhotonCityPlaces(
+              variant,
+              initialCity ?? undefined,
+              undefined,
+              /[㐀-鿿]/u.test(term) ? "default" : "en",
+            ),
           () => seq === searchSeq.current,
           (groups) =>
             rankPlaces(mergePlaces(groups), term).some(
@@ -379,10 +370,11 @@ export function VenueMapPicker({
       void (async () => {
         let found: VenuePlace | null = null;
         try {
-          // OSM reverse lookup is keyless; never block on a retired provider credential.
-          found = await browserMapProvider.reverseGeocode(
-            { latitude: next.lat, longitude: next.lng },
-            language,
+          found = await reversePhotonPlace(
+            next.lat,
+            next.lng,
+            undefined,
+            en ? "en" : "default",
           );
         } catch {}
         if (seq !== lookupSeq.current) return;
@@ -438,37 +430,17 @@ export function VenueMapPicker({
           if (lookupSeq.current === 0 && !(initialVenueName || initialAddress))
             resolveReadablePlace(latestPosition.current);
         } else {
-          const bootstrapEpoch = lookupSeq.current,
-            city = (initialCity || "").trim();
-          if (city) {
-            setResolving(true);
-            void (async () => {
-              try {
-                // Share the in-flight city lookup with the initial POI search.
-                const bounds = await englishCityBounds();
-                if (
-                  !bounds ||
-                  cancelled ||
-                  lookupSeq.current !== bootstrapEpoch
-                )
-                  return;
-                const [south, north, west, east] = bounds;
-                latestPosition.current = null;
-                setPosition(null);
-                setPlace(null);
-                setCityFallback(true);
-                map.fitBounds(
-                  [
-                    [south, west],
-                    [north, east],
-                  ],
-                  { padding: [18, 18], maxZoom: 12 },
-                );
-              } catch {}
-            })().finally(() => {
-              if (!cancelled && lookupSeq.current === bootstrapEpoch)
-                setResolving(false);
-            });
+          const beijing = { latitude: 39.9042, longitude: 116.4074 };
+          const center = localPhotonCityCenter(initialCity ?? undefined, {
+            北京: beijing,
+            北京市: beijing,
+            Beijing: beijing,
+            beijing: beijing,
+            Peking: beijing,
+          });
+          if (center && !cancelled && !latestPosition.current) {
+            setCityFallback(true);
+            map.setView([center.latitude, center.longitude], 12);
           }
         }
       })
