@@ -74,7 +74,7 @@
   ],
   "reviewed_at": "2026-12-07",
   "latest_implementation_receipt": "docs/V8_PHOTON_MAP_ACCEPTANCE_RECEIPT_20261207.json",
-  "latest_implementation_head": "a25b182b95935e8b981d1724b32382e49b5452a5",
+  "latest_implementation_head": "eb9ff7ea109c5b318939592d11101313a4349e54",
   "latest_map_query_regression_receipt": "docs/V8_PHOTON_MAP_ACCEPTANCE_RECEIPT_20261207.json",
   "review_base_sha": "74c2eafd70444505d8b261a3955f036eb81e0aa0",
   "topic_owners_v8": {
