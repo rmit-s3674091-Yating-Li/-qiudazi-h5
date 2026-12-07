@@ -1,0 +1,45 @@
+{
+  "receipt_type": "v8_photon_map_acceptance",
+  "recorded_at": "2026-12-07",
+  "branch": "feature/v8-confirmed-20261011",
+  "code_commit": "a25b182b95935e8b981d1724b32382e49b5452a5",
+  "handoff": {
+    "library_file_id": "libfile_d271239d5588819189584c45799d2999",
+    "sha256": "9d21809d4ab3ecd659a0dd94b1a488e998b4af320629ea42178212023b30d703",
+    "baseline": "0ce445040d49823a3cc502afa4925cfacc9a2fef",
+    "status": "integrated_code_and_tests"
+  },
+  "provider": {
+    "primary_search": "Photon",
+    "primary_reverse": "Photon",
+    "legacy_adapter": "Nominatim retained but not called by VenueMapPicker",
+    "policy": "low-frequency direct public API requests; no proxy or hardcoded results"
+  },
+  "automated": {
+    "photon_tests": "PASS",
+    "domain_unit_tests": "PASS",
+    "typescript": "PASS",
+    "prettier_3_6_2": "PASS",
+    "h5_build": "PASS"
+  },
+  "live_api": {
+    "status": "PASS_WITH_RELEVANCE_NOTES",
+    "positive": [
+      {"query":"城市绿心森林公园","city":"北京","http":200,"name":"城市绿心森林公园","osm_type":"W","osm_id":779532223,"longitude":116.7203163,"latitude":39.871804},
+      {"query":"奥森 北京","city":"北京","http":200,"name":"奥林匹克森林公园","osm_type":"W","osm_id":33616744,"longitude":116.3849388,"latitude":40.0207203},
+      {"query":"朝阳公园网球中心","city":"北京","http":200,"name":"朝阳公园网球中心","longitude":116.4788006,"latitude":39.9367921},
+      {"query":"国家网球中心","city":"北京","http":200,"name":"国家网球中心","longitude":116.3721905,"latitude":40.0190144},
+      {"query":"天河体育中心","city":"广州","http":200,"name":"Tianhe Sports Centre","longitude":113.3196092,"latitude":23.1401287},
+      {"query":"绿心公园","city":"北京","http":200,"note":"raw query returns park gates; page expands this colloquial query to 城市绿心森林公园"}
+    ],
+    "empty": [
+      {"query":"不存在的球场XYZ-20261207","city":"北京","http":200,"candidate_count":0}
+    ],
+    "not_passed": [
+      {"query":"上海旗忠网球中心","city":"上海","http":200,"candidate_count":0,"reason":"Photon returned no candidate; no hardcoded fallback"}
+    ]
+  },
+  "browser": "NOT_TESTED_BEFORE_PREVIEW_DEPLOYMENT",
+  "real_device": "NOT_VERIFIED",
+  "security": {"production_changed": false,"main_merged": false,"baidu_reintroduced": false}
+}
