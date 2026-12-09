@@ -2,7 +2,7 @@ name: WeChat Mini G2 Isolation
 
 on:
   pull_request:
-    branches: [main]
+    branches: [feature/v8-confirmed-20261011]
     paths:
       - "apps/wechat-mini/**"
       - "docs/V8_WECHAT_MINI_ISOLATION.md"
