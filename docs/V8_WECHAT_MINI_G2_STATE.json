@@ -14,18 +14,8 @@
   ],
   "session_bridge": "SESSION_BRIDGE_UNPROVEN",
   "g1": "EXISTING_OFFLINE_POC_AND_TARO_BUILD_EVIDENCE",
-  "g2": "CLOUDBASE_FUNCTION_SOURCE_AND_CLIENT_CONTRACT_READY; REAL_DEPLOYMENT_AND_WECHAT_CALL_BLOCKED",
+  "g2": "EXTERNAL_AUTHORIZATION_REQUIRED",
   "public_auth_or_database_changes": "NOT_PERFORMED",
   "production_deploy": false,
-  "next_step": "Create an independent draft PR from this branch, then implement and test mini-only G2 preparation without touching frozen H5 paths.",
-  "cloudbase": {
-    "environment_id": "qiudazi-cn-test-d9fik1iy8f282b56",
-    "function_name": "qiudazi-mini-connectivity-check",
-    "zip_sha256": "16d3d530062e48f620332c9017cfec58c1df0cb1256b65f6a339f9fb83f4357d",
-    "upload": "UPLOADED_TO_COS",
-    "deployment": "BLOCKED_MCP_ACCOUNT_CREDENTIALS",
-    "deployment_evidence": "createFunction could not assume COS upload role because account-level SecretId/SecretKey/token is unavailable; no function created",
-    "wx_client_call": "NOT_TESTED",
-    "secrets": "NOT_STORED_OR_READ"
-  }
+  "next_step": "Create an independent draft PR from this branch, then implement and test mini-only G2 preparation without touching frozen H5 paths."
 }

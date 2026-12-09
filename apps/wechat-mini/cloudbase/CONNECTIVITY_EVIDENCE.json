@@ -1,0 +1,20 @@
+{
+  "recorded_at": "2026-12-09",
+  "branch": "feature/wechat-mini-g2",
+  "function_name": "qiudazi-mini-connectivity-check",
+  "environment_id": "qiudazi-cn-test-d9fik1iy8f282b56",
+  "runtime": "Nodejs20.19",
+  "memory_mb": 128,
+  "timeout_seconds": 12,
+  "trigger": "Event",
+  "zip_sha256": "16d3d530062e48f620332c9017cfec58c1df0cb1256b65f6a339f9fb83f4357d",
+  "supabase_url": "https://rtmjzmgrhifjzxaliltm.supabase.co",
+  "upload": "UPLOADED_TO_COS",
+  "deployment": "BLOCKED",
+  "deployment_block_reason": "Environment-scoped MCP credentials could not assume the COS upload role; account-level SecretId/SecretKey/token is unavailable. No function was created.",
+  "management_invocation": "NOT_AVAILABLE_UNTIL_DEPLOYED",
+  "wechat_client_call": "NOT_TESTED",
+  "secrets": "NOT_STORED_OR_READ",
+  "public_http_route": false,
+  "trigger_created": false
+}
