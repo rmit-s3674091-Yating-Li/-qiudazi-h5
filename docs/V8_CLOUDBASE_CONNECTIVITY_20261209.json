@@ -1,0 +1,27 @@
+{
+  "recorded_at": "2026-12-09",
+  "branch": "feature/wechat-mini-g2",
+  "function_name": "qiudazi-mini-connectivity-check",
+  "environment_id": "qiudazi-cn-test-d9fik1iy8f282b56",
+  "runtime": "Nodejs20.19",
+  "memory_mb": 128,
+  "timeout_seconds": 12,
+  "trigger": "Event",
+  "zip_sha256": "16d3d530062e48f620332c9017cfec58c1df0cb1256b65f6a339f9fb83f4357d",
+  "source_scope": [
+    "apps/wechat-mini/cloudbase/qiudazi-mini-connectivity-check/index.js",
+    "apps/wechat-mini/cloudbase/qiudazi-mini-connectivity-check/package.json"
+  ],
+  "supabase_url": "https://rtmjzmgrhifjzxaliltm.supabase.co",
+  "secrets_in_source": false,
+  "public_http_route": false,
+  "trigger_created": false,
+  "upload": "UPLOADED_TO_COS",
+  "deployment": "BLOCKED",
+  "deployment_block_reason": "CloudBase MCP environment-scoped credential could obtain upload URL and upload the ZIP, but createFunction code deployment failed because the MCP could not assume the COS upload role (missing account-level SecretId/SecretKey/token). No function was created.",
+  "management_invocation": "NOT_AVAILABLE_UNTIL_DEPLOYED",
+  "wechat_client_call": "NOT_TESTED",
+  "supabase_network_result": "NOT_AVAILABLE_UNTIL_DEPLOYED",
+  "app_secret": "NOT_STORED_OR_READ",
+  "service_role": "NOT_USED"
+}

@@ -31,3 +31,10 @@ G1 通过仅表示本地源码测试和小程序构建通过；**不**表示微�
 `verify:g1` 在执行前后核对 Git HEAD 和小程序目录外已跟踪的 H5 文件变更；如果工作树在测试期间发生越界变更或 HEAD 变化则失败关闭，并记录 `G1_EVIDENCE_HEAD`。这仍不证明微信正式会话或真机审核通过。
 
 第18–28批共11份候选代码尚未应用。本轮只同步研究/治理文档；当前路线及真实身份/媒体/地图/发布门槛见[实施 PRD](../../docs/research/miniprogram/miniprogram-implementation-prd.md)。不能把这些补丁的隔离结果当成本仓库 G1。
+
+
+## CloudBase 免域名连通性探针（G2 准备）
+
+已加入最小的微信云函数调用适配层：`src/platform/cloudbase-connectivity.ts` 会在微信运行时调用 `wx.cloud.init({ env })` 对应的 CloudBase 客户端，再调用 `qiudazi-mini-connectivity-check`。函数源码位于 `cloudbase/qiudazi-mini-connectivity-check/`，只访问固定 Supabase TEST `auth/v1/settings`，不携带凭据、不读写业务数据、不开放 HTTP 路由。
+
+本地测试只验证调用契约；CloudBase ZIP 已生成并上传到体验环境，但当前环境级 MCP 凭据无法完成 COS 角色接管，函数部署仍为 `BLOCKED`。真实微信开发者工具/真机调用仍需在函数成功部署后执行，不能将管理端调用或离线 mock 视为真实认证通过。
