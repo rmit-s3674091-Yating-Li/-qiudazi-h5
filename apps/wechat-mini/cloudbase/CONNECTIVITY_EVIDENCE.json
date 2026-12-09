@@ -11,8 +11,26 @@
   "supabase_url": "https://rtmjzmgrhifjzxaliltm.supabase.co",
   "upload": "UPLOADED_TO_COS",
   "deployment": "BLOCKED",
-  "deployment_block_reason": "Environment-scoped MCP credentials could not assume the COS upload role; account-level SecretId/SecretKey/token is unavailable. No function was created.",
+  "deployment_block_reason": "Environment-scoped MCP credentials could not assume the COS upload role; account-level SecretId/SecretKey/token is unavailable. A failed CreateFunction record was removed; current function list is empty.",
   "management_invocation": "NOT_AVAILABLE_UNTIL_DEPLOYED",
+  "controlled_direct_https_probes": [
+    {
+      "http_status": 401,
+      "content_type": "application/json;charset=UTF-8",
+      "latency_seconds": 5.579
+    },
+    {
+      "http_status": 401,
+      "content_type": "application/json;charset=UTF-8",
+      "latency_seconds": 4.247
+    },
+    {
+      "http_status": 401,
+      "content_type": "application/json;charset=UTF-8",
+      "latency_seconds": 4.097
+    }
+  ],
+  "direct_probe_interpretation": "DNS/TLS/HTTPS reached Supabase; 401 is expected without an apikey and no business data was accessed.",
   "wechat_client_call": "NOT_TESTED",
   "secrets": "NOT_STORED_OR_READ",
   "public_http_route": false,
