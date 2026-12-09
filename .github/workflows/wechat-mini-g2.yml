@@ -1,0 +1,53 @@
+name: WeChat Mini G2 Isolation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "apps/wechat-mini/**"
+      - "docs/V8_WECHAT_MINI_ISOLATION.md"
+      - "docs/V8_WECHAT_MINI_G2_STATE.json"
+      - ".github/workflows/wechat-mini-g2.yml"
+  push:
+    branches: [feature/wechat-mini-g2]
+    paths:
+      - "apps/wechat-mini/**"
+      - "docs/V8_WECHAT_MINI_ISOLATION.md"
+      - "docs/V8_WECHAT_MINI_G2_STATE.json"
+      - ".github/workflows/wechat-mini-g2.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wechat-mini-g2-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  isolated-g2-preparation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.22.1"
+          cache: npm
+          cache-dependency-path: apps/wechat-mini/package-lock.json
+      - name: Install locked mini dependencies
+        run: npm --prefix apps/wechat-mini ci
+      - name: Verify branch change paths do not touch frozen H5
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${{ github.event.pull_request.base.sha || '5056ecd516f4a48133a0b81058da3001d13b2809' }}"
+          git diff --name-only --diff-filter=ACMR "${base}"...HEAD | while IFS= read -r path; do
+            node apps/wechat-mini/scripts/check-h5-isolation.mjs "${path}"
+          done
+      - name: Verify mini isolation contract
+        run: npm --prefix apps/wechat-mini run check:h5-isolation
+      - name: Run G1 offline gate
+        run: npm --prefix apps/wechat-mini run verify:g1
