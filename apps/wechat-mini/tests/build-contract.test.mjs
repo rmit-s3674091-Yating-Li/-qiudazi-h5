@@ -44,6 +44,9 @@ test("isolated mini build does not introduce H5 or deployment side effects", () 
       /deploy|publish|release|push/i.test(name),
     ),
   );
-  assert.equal(JSON.parse(read("project.config.json")).appid, "touristappid");
+  assert.equal(
+    JSON.parse(read("project.config.json")).appid,
+    "wxa9e631b1bcb2f5ed",
+  );
   assert.equal(manifest.private, true);
 });
