@@ -10,9 +10,8 @@
   "zip_sha256": "16d3d530062e48f620332c9017cfec58c1df0cb1256b65f6a339f9fb83f4357d",
   "supabase_url": "https://rtmjzmgrhifjzxaliltm.supabase.co",
   "upload": "UPLOADED_TO_COS",
-  "deployment": "BLOCKED",
-  "deployment_block_reason": "Environment-scoped MCP credentials could not assume the COS upload role; account-level SecretId/SecretKey/token is unavailable. A failed CreateFunction record was removed; current function list is empty.",
-  "management_invocation": "NOT_AVAILABLE_UNTIL_DEPLOYED",
+  "deployment": "ACTIVE_TEST_FUNCTION",
+  "management_invocation": "PASSED_TEST_NETWORK_ONLY",
   "controlled_direct_https_probes": [
     {
       "http_status": 401,
@@ -34,5 +33,28 @@
   "wechat_client_call": "NOT_TESTED",
   "secrets": "NOT_STORED_OR_READ",
   "public_http_route": false,
-  "trigger_created": false
+  "trigger_created": false,
+  "last_evidence_update": "2026-12-10",
+  "deployment_history": {
+    "initial_status": "BLOCKED",
+    "initial_block_reason": "Environment-scoped MCP credentials could not assume the COS upload role; account-level SecretId/SecretKey/token is unavailable. A failed CreateFunction record was removed; current function list is empty."
+  },
+  "cloudbase_to_supabase_test": {
+    "test_date": "2026-12-09",
+    "origin": "Shanghai CloudBase TEST Event function, management invocation",
+    "count": 3,
+    "expected_uncredentialed_http_status": 401,
+    "observed_http_statuses": [
+      401,
+      401,
+      401
+    ],
+    "mean_request_latency_ms": 408,
+    "min_request_latency_ms": 98,
+    "source_report": "https://chatgpt.com/c/6adcd7cf-9f9c-83e8-bca3-cc19ffc11f27?messageId=0bc84c86-b122-43f2-ac71-fed94bebe103",
+    "scope": "Outbound HTTPS reachability only; no long-term stability conclusion."
+  },
+  "controlled_direct_https_probe_origin": "Earlier Work environment direct probes, not CloudBase invocations",
+  "wechat_trusted_identity": "NOT_TESTED",
+  "supabase_native_refreshable_session": "UNPROVEN"
 }
