@@ -1,0 +1,32 @@
+{
+  "recorded_at": "2026-12-11",
+  "branch": "feature/wechat-mini-g2",
+  "base_h5_head": "5056ecd516f4a48133a0b81058da3001d13b2809",
+  "h5_frozen": true,
+  "h5_pr": 26,
+  "mini_app_id_configured_by_user": true,
+  "mini_app_id": "wxa9e631b1bcb2f5ed",
+  "app_secret": "NOT_STORED_OR_READ",
+  "supabase_project_ref": "rtmjzmgrhifjzxaliltm",
+  "server_secret_contract": [
+    "WECHAT_APP_ID",
+    "WECHAT_APP_SECRET"
+  ],
+  "session_bridge": "SESSION_BRIDGE_UNPROVEN",
+  "g1": "EXISTING_OFFLINE_POC_AND_TARO_BUILD_EVIDENCE",
+  "g2": "CLOUDBASE_FUNCTION_ACTIVE; WECHAT_CLIENT_CALL_PENDING; SESSION_BRIDGE_UNPROVEN",
+  "public_auth_or_database_changes": "NOT_PERFORMED",
+  "production_deploy": false,
+  "next_step": "Create an independent draft PR from this branch, then implement and test mini-only G2 preparation without touching frozen H5 paths.",
+  "cloudbase": {
+    "environment_id": "qiudazi-cn-test-d9fik1iy8f282b56",
+    "function_name": "qiudazi-mini-connectivity-check",
+    "runtime": "Nodejs20.19",
+    "deployment": "ACTIVE",
+    "management_invocations": 4,
+    "supabase_http_status": 401,
+    "supabase_network": "VERIFIED",
+    "wechat_client_call": "NOT_TESTED",
+    "no_traditional_https_request_domain_for_callFunction": true
+  }
+}

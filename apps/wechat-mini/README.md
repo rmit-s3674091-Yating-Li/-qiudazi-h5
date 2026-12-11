@@ -20,7 +20,7 @@ H5 根目录的 `package.json`、构建、路由和地图 P3 不变。`scripts/s
 
 小程序只展示模拟记分、Quick 规则和静态地图；`TaroTransport`/`TaroUpload` 只是平台原语封装，**没有接入真实 Supabase Storage/Auth**，不可用于生产。`MockIdentityServer` 的 `SESSION_BRIDGE_UNPROVEN` 是刻意失败关闭，绝不返回真实 JWT/refresh token。旧账号绑定 mock 仅凭预设的服务端证明；不通过昵称、头像或手机号相似性恢复。Admin 继续以 JWT Auth UUID 独立授权，不能通过 Profile alias 自动继承。
 
-`project.config.json` 的 `touristappid` 只用于本地开发工具模拟，不是可发布 AppID。所有分享/邀请 intent 只是路由语法，真实服务端仍必须检查有效期、接收人、角色、隐私及撤销状态。真实小程序合法域名、服务类目、个人主体认证、APP 备案、隐私配置和费用均待微信后台与官方原文核验。
+`project.config.json` 已配置用户提供的微信小程序 AppID `wxa9e631b1bcb2f5ed`，仅用于开发者工具识别工程；这不等于真实登录或发布资格已验证。所有分享/邀请 intent 只是路由语法，真实服务端仍必须检查有效期、接收人、角色、隐私及撤销状态。真实小程序合法域名、服务类目、个人主体认证、APP 备案、隐私配置和费用均待微信后台与官方原文核验。
 
 **验收分层：** G1 `offline-test`、`typecheck`、`format`、`build` 的实际日志才能证明编译；G2 必须单独批准 TEST 微信→Supabase 可刷新会话、RLS、G/老郑历史 Profile/照片及 Admin 隔离；G4 还需个人主体类目/备案/合法域名、iOS/Android 中国真机、微信审核。三个 Gate 不得相互替代。
 
@@ -31,3 +31,10 @@ G1 通过仅表示本地源码测试和小程序构建通过；**不**表示微�
 `verify:g1` 在执行前后核对 Git HEAD 和小程序目录外已跟踪的 H5 文件变更；如果工作树在测试期间发生越界变更或 HEAD 变化则失败关闭，并记录 `G1_EVIDENCE_HEAD`。这仍不证明微信正式会话或真机审核通过。
 
 第18–28批共11份候选代码尚未应用。本轮只同步研究/治理文档；当前路线及真实身份/媒体/地图/发布门槛见[实施 PRD](../../docs/research/miniprogram/miniprogram-implementation-prd.md)。不能把这些补丁的隔离结果当成本仓库 G1。
+
+
+## CloudBase 免域名连通性探针（G2 准备）
+
+已加入最小的微信云函数调用适配层：`src/platform/cloudbase-connectivity.ts` 会在微信运行时调用 `wx.cloud.init({ env })` 对应的 CloudBase 客户端，再调用 `qiudazi-mini-connectivity-check`。函数源码位于 `cloudbase/qiudazi-mini-connectivity-check/`，只访问固定 Supabase TEST `auth/v1/settings`，不携带凭据、不读写业务数据、不开放 HTTP 路由。
+
+本地测试验证调用契约；`qiudazi-mini-connectivity-check` 已在体验环境部署并完成管理端实调用，返回 Supabase TEST `auth/v1/settings` 的预期 HTTP 401（未携带 API key），证明云函数到 Supabase 的 HTTPS 链路可达。微信开发者工具/真机仍需点击运行时诊断页中的“验证 CloudBase PG 云调用”完成客户端实测；管理端调用或离线 mock 不等于微信客户端验收，也不等于 Supabase Auth Session 已建立。

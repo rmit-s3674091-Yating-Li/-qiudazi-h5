@@ -30,7 +30,7 @@ const demoIntents: NavigationIntent[] = [
   { kind: "score_match", eventId: "demo-event", matchId: "demo-match" },
 ];
 
-export default function Index() {
+function DeveloperProbe() {
   const router = useRouter();
   const receivedIntent = decodeMiniLaunchIntent(router.path, router.params);
   const [score, setScore] = useState(initialScore);
@@ -190,6 +190,66 @@ export default function Index() {
         {mapUnavailable && <Text>模拟地图暂时无法显示。</Text>}
         <Text>真实场馆选择：需另行真机与城市边界验收。</Text>
       </View>
+    </View>
+  );
+}
+
+export default function Index() {
+  const router = useRouter();
+  const intent = decodeMiniLaunchIntent(router.path, router.params);
+  const [developerMode, setDeveloperMode] = useState(false);
+  const [section, setSection] = useState<"home" | "lobby" | "detail">("home");
+  if (intent || developerMode) {
+    return (
+      <View>
+        {!intent && <Button onClick={() => setDeveloperMode(false)}>返回首页</Button>}
+        <DeveloperProbe />
+      </View>
+    );
+  }
+  return (
+    <View className="poc">
+      <View className="card">
+        <View className="title">球搭子</View>
+        <View className="note">离线体验版 · 以下赛事为模拟数据</View>
+        {section !== "home" && (
+          <Button onClick={() => setSection(section === "detail" ? "lobby" : "home")}>
+            返回
+          </Button>
+        )}
+        {section === "home" && (
+          <View>
+            <Button onClick={() => setSection("lobby")}>赛事大厅</Button>
+            <Button onClick={() => {
+              void Taro.navigateTo({ url: "/pages/event-create-poc/index" }).catch(() => {
+                void Taro.showToast({ title: "页面打开失败", icon: "none" });
+              });
+            }}>创建赛事（离线验证）</Button>
+          </View>
+        )}
+        {section === "lobby" && (
+          <View>
+            <View className="title">赛事大厅</View>
+            <View className="card">
+              <Text>周末网球友谊赛 · 模拟赛事</Text>
+              <View>循环赛 · 8 人</View>
+              <Button onClick={() => setSection("detail")}>查看赛事详情</Button>
+            </View>
+          </View>
+        )}
+        {section === "detail" && (
+          <View>
+            <View className="title">周末网球友谊赛</View>
+            <View>赛事形式：循环赛</View>
+            <View>人数上限：8 人</View>
+            <View>场地：待定</View>
+            <View className="note">仅展示模拟详情，不执行报名或真实数据写入。</View>
+          </View>
+        )}
+      </View>
+      {section === "home" && (
+        <Button onClick={() => setDeveloperMode(true)}>开发测试入口</Button>
+      )}
     </View>
   );
 }

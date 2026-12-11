@@ -6,6 +6,7 @@
     "sync:domain": "node scripts/sync-domain.mjs",
     "test:offline": "npm run sync:domain && node --experimental-strip-types --test tests/*.test.mjs",
     "lint:boundary": "npm run sync:domain && node scripts/check-boundaries.mjs",
+    "check:h5-isolation": "node --test scripts/check-h5-isolation.mjs",
     "typecheck": "npm run sync:domain && tsc --noEmit",
     "format:check": "prettier --check config src tests scripts babel.config.cjs package.json tsconfig.json project.config.json",
     "build:weapp": "npm run sync:domain && taro build --type weapp",

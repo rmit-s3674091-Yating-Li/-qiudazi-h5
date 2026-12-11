@@ -1,7 +1,7 @@
 {
   "miniprogramRoot": "dist/",
-  "projectname": "qiudazi-mini-poc-mock-only",
+  "projectname": "qiudazi-mini-g2",
   "description": "Offline mock; no real login or production access",
-  "appid": "touristappid",
+  "appid": "wxa9e631b1bcb2f5ed",
   "setting": { "urlCheck": true, "es6": true, "enhance": true }
 }
