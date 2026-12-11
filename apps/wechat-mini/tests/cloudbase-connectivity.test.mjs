@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { callConnectivityCheck } from "../src/platform/cloudbase-connectivity.ts";
+import {
+  callConnectivityCheck,
+  CLOUD_BASE_ENV_ID,
+  getWeChatCloudClient,
+} from "../src/platform/cloudbase-connectivity.ts";
 
 test("initializes CloudBase with the fixed environment and invokes the connectivity function", async () => {
   const calls = [];
@@ -41,4 +45,9 @@ test("fails closed when the WeChat CloudBase runtime is unavailable", async () =
     ok: false,
     status: "CLOUDBASE_UNAVAILABLE",
   });
+});
+
+test("uses the fixed PG environment and does not require browser globals", () => {
+  assert.equal(CLOUD_BASE_ENV_ID, "qiudazi-cn-test-d9fik1iy8f282b56");
+  assert.equal(getWeChatCloudClient(), undefined);
 });

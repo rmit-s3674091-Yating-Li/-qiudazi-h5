@@ -1,6 +1,11 @@
 import { useRef, useState } from "react";
 import Taro, { useDidShow } from "@tarojs/taro";
 import { Button, Text, View } from "@tarojs/components";
+import {
+  callConnectivityCheck,
+  CLOUD_BASE_ENV_ID,
+  getWeChatCloudClient,
+} from "../../platform/cloudbase-connectivity.ts";
 
 const RESULT_KEY = "__qd_m1_nav_result_v2";
 const TEST_KEY = "__qd_m1_storage_v2";
@@ -105,6 +110,36 @@ export default function RuntimeProbe() {
     }
   };
 
+  const checkCloudBase = async () => {
+    record("CloudBase call", false);
+    const response = await callConnectivityCheck(
+      getWeChatCloudClient(),
+      CLOUD_BASE_ENV_ID,
+    );
+    setResults((previous) => [
+      ...previous.slice(0, -1),
+      `CloudBase call: ${response.status}`,
+    ]);
+    if (response.status === "CALL_SUCCEEDED") {
+      const value = response.result as
+        | {
+            result?: {
+              httpStatus?: number;
+              latencyMs?: number;
+            };
+            requestID?: string;
+          }
+        | undefined;
+      const result = value?.result;
+      setResults((previous) => [
+        ...previous,
+        `Supabase HTTP: ${result?.httpStatus ?? "UNKNOWN"}`,
+        `Cloud latency: ${result?.latencyMs ?? "UNKNOWN"}ms`,
+        `RequestId: ${value?.requestID ?? "UNKNOWN"}`,
+      ]);
+    }
+  };
+
   return (
     <View>
       <Text>仅本地微信运行时诊断；不登录、不联网、不上传。</Text>
@@ -112,6 +147,7 @@ export default function RuntimeProbe() {
       <Button onClick={checkAccountEnvironment}>检查 AppID 与运行环境</Button>
       <Button onClick={checkStorage}>检查 Storage</Button>
       <Button onClick={checkNavigation}>验证跳转和返回</Button>
+      <Button onClick={checkCloudBase}>验证 CloudBase PG 云调用</Button>
       {results.map((result, index) => (
         <View key={index}>
           <Text>{result}</Text>

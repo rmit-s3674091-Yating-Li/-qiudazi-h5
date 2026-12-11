@@ -13,6 +13,19 @@ export interface CloudBaseConnectivityResult {
   error?: unknown;
 }
 
+export const CLOUD_BASE_ENV_ID = "qiudazi-cn-test-d9fik1iy8f282b56";
+
+declare const wx:
+  | {
+      cloud?: CloudBaseClient;
+    }
+  | undefined;
+
+export function getWeChatCloudClient(): CloudBaseClient | undefined {
+  if (typeof wx === "undefined") return undefined;
+  return wx.cloud;
+}
+
 export async function callConnectivityCheck(
   client: CloudBaseClient | undefined,
   envId: string,
