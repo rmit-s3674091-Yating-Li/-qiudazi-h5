@@ -142,7 +142,7 @@ export default function RuntimeProbe() {
 
   return (
     <View>
-      <Text>仅本地微信运行时诊断；不登录、不联网、不上传。</Text>
+      <Text>运行时诊断；仅 CloudBase 按钮会发起受控云调用。</Text>
       <Button onClick={checkRuntime}>检查运行时</Button>
       <Button onClick={checkAccountEnvironment}>检查 AppID 与运行环境</Button>
       <Button onClick={checkStorage}>检查 Storage</Button>

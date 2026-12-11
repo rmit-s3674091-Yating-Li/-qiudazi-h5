@@ -37,4 +37,4 @@ G1 通过仅表示本地源码测试和小程序构建通过；**不**表示微�
 
 已加入最小的微信云函数调用适配层：`src/platform/cloudbase-connectivity.ts` 会在微信运行时调用 `wx.cloud.init({ env })` 对应的 CloudBase 客户端，再调用 `qiudazi-mini-connectivity-check`。函数源码位于 `cloudbase/qiudazi-mini-connectivity-check/`，只访问固定 Supabase TEST `auth/v1/settings`，不携带凭据、不读写业务数据、不开放 HTTP 路由。
 
-本地测试只验证调用契约；CloudBase ZIP 已生成并上传到体验环境，但当前环境级 MCP 凭据无法完成 COS 角色接管，函数部署仍为 `BLOCKED`。真实微信开发者工具/真机调用仍需在函数成功部署后执行，不能将管理端调用或离线 mock 视为真实认证通过。
+本地测试验证调用契约；`qiudazi-mini-connectivity-check` 已在体验环境部署并完成管理端实调用，返回 Supabase TEST `auth/v1/settings` 的预期 HTTP 401（未携带 API key），证明云函数到 Supabase 的 HTTPS 链路可达。微信开发者工具/真机仍需点击运行时诊断页中的“验证 CloudBase PG 云调用”完成客户端实测；管理端调用或离线 mock 不等于微信客户端验收，也不等于 Supabase Auth Session 已建立。
